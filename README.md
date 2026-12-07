@@ -8,8 +8,10 @@ Toàn bộ nội dung nằm trong **`assets/js/data.js`**. Mỗi đoạn chữ c
 
 | Mục | Key trong `data.js` |
 |---|---|
-| Tên, email, CV, mạng xã hội | `profile` |
-| Tiêu đề lớn & giới thiệu | `hero` (dùng `<em>` để tô màu nhấn) |
+| Tên, email, SĐT, ảnh chân dung, CV, mạng xã hội | `profile` |
+| Chữ PORTFOLIO lớn, tiêu đề & giới thiệu | `hero` (dùng `<em>` để tô màu nhấn) |
+| Đoạn giới thiệu bản thân | `about` |
+| Học vấn, kỹ năng, công cụ, ngôn ngữ | `details` |
 | Số liệu nổi bật | `stats` |
 | Dự án (ảnh chụp màn hình) | `projects` |
 | Bài viết có link ngoài | `articles` |
@@ -48,8 +50,11 @@ Tên và title của trang cũng nằm trong `<head>` của `index.html` (dùng 
 ### CV
 Thay file `assets/cv.pdf` bằng CV thật (giữ nguyên tên file).
 
+### Ảnh chân dung
+Đặt ảnh vào `assets/img/` (tỉ lệ 4:5, ví dụ `portrait.jpg`) rồi sửa `profile.photo`.
+
 ## Xem thử trên máy
-Mở trực tiếp `index.html` bằng trình duyệt.
+Mở trực tiếp `index.html` bằng trình duyệt. Thêm `?lang=en` hoặc `?lang=vi` vào URL để mở sẵn một ngôn ngữ.
 
 ## Cập nhật lên web
 ```powershell

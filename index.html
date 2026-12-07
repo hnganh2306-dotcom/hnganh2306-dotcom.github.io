@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Name — Senior Digital Content Strategist</title>
   <meta name="description" content="Portfolio of a Senior Digital Content Strategist — campaigns, social content, video and editorial work for brands in Vietnam and the region.">
-  <meta name="theme-color" content="#0E0E0C">
+  <meta name="theme-color" content="#0b0b0a">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Your Name — Senior Digital Content Strategist">
@@ -16,20 +16,21 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,300..500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <a class="skip" href="#work" data-i18n="skip">Bỏ qua tới nội dung</a>
+  <a class="skip" href="#about" data-i18n="skip">Bỏ qua tới nội dung</a>
 
   <!-- NAV -->
   <header class="nav" id="nav">
     <a href="#top" class="nav__logo" aria-label="Home"><span data-bind="nameShort"></span><sup>©</sup></a>
     <nav class="nav__links" aria-label="Primary">
-      <a href="#work"><span class="num">01</span><span data-i18n="navWork"></span></a>
-      <a href="#writing"><span class="num">02</span><span data-i18n="navWriting"></span></a>
-      <a href="#experience"><span class="num">03</span><span data-i18n="navExperience"></span></a>
-      <a href="#contact"><span class="num">04</span><span data-i18n="navContact"></span></a>
+      <a href="#about"><span class="num">01</span><span data-i18n="navAbout"></span></a>
+      <a href="#experience"><span class="num">02</span><span data-i18n="navExperience"></span></a>
+      <a href="#work"><span class="num">03</span><span data-i18n="navWork"></span></a>
+      <a href="#writing"><span class="num">04</span><span data-i18n="navWriting"></span></a>
+      <a href="#contact"><span class="num">05</span><span data-i18n="navContact"></span></a>
     </nav>
     <div class="nav__right">
       <div class="lang" role="group" aria-label="Language">
@@ -41,27 +42,42 @@
   </header>
 
   <div class="mobile-menu" id="mobileMenu" hidden>
-    <a href="#work"><em>01</em><span data-i18n="navWork"></span></a>
-    <a href="#writing"><em>02</em><span data-i18n="navWriting"></span></a>
-    <a href="#experience"><em>03</em><span data-i18n="navExperience"></span></a>
-    <a href="#contact"><em>04</em><span data-i18n="navContact"></span></a>
+    <a href="#about"><em>01</em><span data-i18n="navAbout"></span></a>
+    <a href="#experience"><em>02</em><span data-i18n="navExperience"></span></a>
+    <a href="#work"><em>03</em><span data-i18n="navWork"></span></a>
+    <a href="#writing"><em>04</em><span data-i18n="navWriting"></span></a>
+    <a href="#contact"><em>05</em><span data-i18n="navContact"></span></a>
   </div>
 
   <main id="top">
     <!-- HERO -->
-    <section class="hero wrap">
-      <div class="hero__meta mono">
-        <span>(Portfolio ©<span data-bind="year"></span>)</span>
-        <span data-bind="location"></span>
-        <span class="status"><i></i><span data-bind="availability"></span></span>
-      </div>
-      <h1 class="hero__title" data-bind-html="headline"></h1>
-      <div class="hero__bottom">
-        <p class="hero__role mono" data-bind="role"></p>
-        <p class="hero__intro" data-bind="intro"></p>
-        <div class="hero__ctas">
-          <a href="#work" class="btn btn--accent"><span data-i18n="ctaWork"></span> <span aria-hidden="true">↘</span></a>
-          <a data-bind-href="cv" class="btn btn--ghost" target="_blank" rel="noopener"><span data-i18n="ctaCv"></span> <span aria-hidden="true">↗</span></a>
+    <section class="hero glow">
+      <div class="wrap hero__inner">
+        <div class="hero__meta mono">
+          <span>(<span data-bind="nameShort"></span> — Portfolio ©<span data-bind="year"></span>)</span>
+          <span class="status"><i></i><span data-bind="availability"></span></span>
+        </div>
+
+        <h1 class="hero__wordmark">
+          <span class="hero__wordmark-text" data-bind="wordmark"></span><span class="dot">.</span>
+        </h1>
+
+        <div class="hero__grid">
+          <p class="hero__headline display" data-bind-html="headline"></p>
+          <div class="hero__side">
+            <p class="hero__role mono" data-bind="role"></p>
+            <p class="hero__intro" data-bind="intro"></p>
+            <div class="hero__ctas">
+              <a href="#work" class="btn btn--accent"><span data-i18n="ctaWork"></span> <span aria-hidden="true">↘</span></a>
+              <a data-bind-href="cv" class="btn btn--ghost" target="_blank" rel="noopener"><span data-i18n="ctaCv"></span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__strip mono">
+          <a data-bind-href="mailto" data-bind="email"></a>
+          <a data-bind-href="tel" data-bind="phone"></a>
+          <span data-bind="location"></span>
         </div>
       </div>
     </section>
@@ -71,11 +87,42 @@
     <!-- STATS -->
     <section class="stats wrap" id="stats" aria-label="Impact"></section>
 
+    <!-- ABOUT -->
+    <section class="section glow glow--left" id="about">
+      <div class="wrap">
+        <div class="about">
+          <div class="about__text">
+            <p class="mono label">(01) — <span data-i18n="aboutLabel"></span></p>
+            <h2 class="section__title" data-i18n-html="aboutTitle"></h2>
+            <p class="about__lead reveal" data-bind="bio"></p>
+            <p class="about__body reveal" data-bind="bio2"></p>
+          </div>
+          <figure class="about__photo reveal">
+            <img data-bind-src="photo" alt="" width="600" height="750">
+          </figure>
+        </div>
+
+        <h3 class="sub-title" data-i18n-html="detailTitle"></h3>
+        <div class="details" id="details"></div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section wrap" id="experience">
+      <header class="section__head">
+        <p class="mono label">(02) — <span data-i18n="expLabel"></span></p>
+        <h2 class="section__title" data-i18n-html="expTitle"></h2>
+      </header>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
     <!-- WORK -->
     <section class="section wrap" id="work">
-      <header class="section__head">
-        <p class="mono label">(01) — <span data-i18n="workLabel"></span></p>
-        <h2 class="section__title" data-i18n-html="workTitle"></h2>
+      <header class="section__head section__head--row">
+        <div>
+          <p class="mono label">(03) — <span data-i18n="workLabel"></span></p>
+          <h2 class="section__title" data-i18n-html="workTitle"></h2>
+        </div>
         <div class="filters" role="tablist" id="filters"></div>
       </header>
       <div class="work-grid" id="workGrid"></div>
@@ -84,25 +131,16 @@
     <!-- WRITING -->
     <section class="section wrap" id="writing">
       <header class="section__head">
-        <p class="mono label">(02) — <span data-i18n="writingLabel"></span></p>
+        <p class="mono label">(04) — <span data-i18n="writingLabel"></span></p>
         <h2 class="section__title" data-i18n-html="writingTitle"></h2>
       </header>
       <ul class="articles" id="articles"></ul>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="section wrap" id="experience">
-      <header class="section__head">
-        <p class="mono label">(03) — <span data-i18n="expLabel"></span></p>
-        <h2 class="section__title" data-i18n-html="expTitle"></h2>
-      </header>
-      <ol class="timeline" id="timeline"></ol>
-    </section>
-
     <!-- CAPABILITIES -->
     <section class="section wrap" id="capabilities">
       <header class="section__head">
-        <p class="mono label">(04) — <span data-i18n="capLabel"></span></p>
+        <p class="mono label">(05) — <span data-i18n="capLabel"></span></p>
         <h2 class="section__title" data-i18n-html="capTitle"></h2>
       </header>
       <div class="caps" id="caps"></div>
@@ -115,11 +153,13 @@
     </section>
 
     <!-- CONTACT -->
-    <section class="contact wrap" id="contact">
-      <p class="mono label">(05) — <span data-i18n="contactLabel"></span></p>
-      <h2 class="contact__title" data-i18n-html="contactTitle"></h2>
-      <a class="contact__email" data-bind-href="mailto" data-bind="email"></a>
-      <ul class="contact__socials" id="socials"></ul>
+    <section class="contact glow" id="contact">
+      <div class="wrap">
+        <p class="mono label">(06) — <span data-i18n="contactLabel"></span></p>
+        <h2 class="contact__title" data-i18n-html="contactTitle"></h2>
+        <a class="contact__email" data-bind-href="mailto" data-bind="email"></a>
+        <ul class="contact__socials" id="socials"></ul>
+      </div>
     </section>
   </main>
 
@@ -145,7 +185,6 @@
   </div>
 
   <div class="cursor" aria-hidden="true"></div>
-  <div class="preview" aria-hidden="true"><img alt=""></div>
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>

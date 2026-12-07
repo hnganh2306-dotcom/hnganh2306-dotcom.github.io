@@ -10,7 +10,8 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
   };
 
-  let lang = store.get("lang") || (navigator.language || "vi").slice(0, 2);
+  const urlLang = new URLSearchParams(location.search).get("lang");
+  let lang = urlLang || store.get("lang") || (navigator.language || "vi").slice(0, 2);
   if (!["vi", "en"].includes(lang)) lang = "en";
   let filter = "all";
 
@@ -23,13 +24,20 @@
     const values = {
       name: p.name, nameShort: p.nameShort, year: new Date().getFullYear(),
       location: t(p.location), availability: t(p.availability), role: t(p.role),
-      intro: t(SITE.hero.intro), email: p.email,
+      intro: t(SITE.hero.intro), email: p.email, phone: p.phone || "",
+      wordmark: SITE.hero.wordmark, bio: t(SITE.about.bio), bio2: t(SITE.about.bio2),
     };
     $$("[data-bind]").forEach((el) => { el.textContent = values[el.dataset.bind] ?? ""; });
     $$("[data-bind-html]").forEach((el) => { el.innerHTML = t(SITE.hero[el.dataset.bindHtml]); });
     $$("[data-bind-href]").forEach((el) => {
       const k = el.dataset.bindHref;
-      el.href = k === "mailto" ? `mailto:${p.email}` : p[k];
+      if (k === "mailto") el.href = `mailto:${p.email}`;
+      else if (k === "tel") { el.href = `tel:${(p.phone || "").replace(/[^\d+]/g, "")}`; el.hidden = !p.phone; }
+      else el.href = p[k];
+    });
+    $$("[data-bind-src]").forEach((el) => {
+      el.src = p[el.dataset.bindSrc];
+      el.alt = `${p.name} — ${t(p.role)}`;
     });
     $$("[data-i18n]").forEach((el) => { el.textContent = ui(el.dataset.i18n); });
     $$("[data-i18n-html]").forEach((el) => { el.innerHTML = ui(el.dataset.i18nHtml); });
@@ -76,13 +84,29 @@
       </article>`).join("");
   }
 
+  function renderDetails() {
+    const d = SITE.details;
+    const col = (n, key, body) => `
+      <div class="detail reveal">
+        <div class="detail__head"><span class="detail__num">${n}</span><h4>${esc(ui(key))}</h4></div>
+        ${body}
+      </div>`;
+    $("#details").innerHTML = [
+      col(1, "education", `<ul class="detail__list">${d.education.map((e) => `<li><b>${esc(t(e.title))}</b><span>${esc(e.meta)}</span></li>`).join("")}</ul>`),
+      col(2, "skills", `<ul class="detail__bullets">${d.skills.map((s) => `<li>${esc(t(s))}</li>`).join("")}</ul>`),
+      col(3, "tools", `<ul class="detail__tools">${d.tools.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`),
+      col(4, "languages", `<ul class="detail__list">${d.languages.map((l) => `<li><b>${esc(t(l.name))}</b><span>${esc(t(l.level))}</span></li>`).join("")}</ul>`),
+    ].join("");
+  }
+
   function renderArticles() {
     $("#articles").innerHTML = SITE.articles.map((a) => `
       <li class="article reveal">
-        <a href="${esc(a.url)}" target="_blank" rel="noopener" data-thumb="${esc(a.thumb || "")}">
-          <span class="article__meta"><span class="article__year mono">${esc(a.year)}</span><span class="article__outlet mono">${esc(a.outlet)}</span></span>
+        <a href="${esc(a.url)}" target="_blank" rel="noopener">
+          <span class="article__media">${a.thumb ? `<img src="${esc(a.thumb)}" alt="" loading="lazy">` : ""}</span>
+          <span class="article__meta mono"><span>${esc(a.outlet)}</span><span>${esc(a.year)}</span></span>
           <span class="article__title">${esc(t(a.title))}</span>
-          <span class="article__arrow" aria-hidden="true">→</span>
+          <span class="article__cta mono">${esc(ui("readArticle"))} <span class="article__arrow" aria-hidden="true">↗</span></span>
         </a>
       </li>`).join("");
   }
@@ -90,12 +114,12 @@
   function renderTimeline() {
     $("#timeline").innerHTML = SITE.experience.map((j) => `
       <li class="job reveal">
-        <div class="job__period mono">${esc(j.period)}</div>
-        <div><h3 class="job__role">${esc(t(j.role))}</h3><p class="job__company">${esc(j.company)}</p></div>
-        <div class="job__detail">
-          <p class="job__scope">${esc(t(j.scope))}</p>
-          <ul class="job__points">${j.points.map((pt) => `<li>${esc(t(pt))}</li>`).join("")}</ul>
-        </div>
+        <span class="job__dot" aria-hidden="true"></span>
+        <p class="job__period mono">${esc(j.period)}</p>
+        <h3 class="job__role">${esc(t(j.role))}</h3>
+        <p class="job__company">${esc(j.company)}</p>
+        <p class="job__scope">${esc(t(j.scope))}</p>
+        <ul class="job__points">${j.points.map((pt) => `<li>${esc(t(pt))}</li>`).join("")}</ul>
       </li>`).join("");
   }
 
@@ -119,6 +143,7 @@
     $("#skillsMarquee").innerHTML = marqueeHTML(SITE.skills);
     $("#clientsMarquee").innerHTML = marqueeHTML(SITE.clients);
     renderStats();
+    renderDetails();
     renderFilters();
     renderWork();
     renderArticles();
@@ -267,37 +292,40 @@
   burger.addEventListener("click", () => setMenu(menu.hidden));
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 
-  /* ---------- desktop: custom cursor + article preview ---------- */
+  /* ---------- desktop: custom cursor ---------- */
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     const cursor = $(".cursor");
-    const preview = $(".preview");
-    const pImg = $("img", preview);
-    let mx = 0, my = 0, cx = 0, cy = 0, px = 0, py = 0;
+    let mx = 0, my = 0, cx = 0, cy = 0;
 
     window.addEventListener("mousemove", (e) => {
       mx = e.clientX; my = e.clientY;
-      const interactive = e.target.closest("a, button, .card, [role=button]");
-      cursor.classList.toggle("is-hover", !!interactive);
-      const art = e.target.closest(".article a");
-      if (art && art.dataset.thumb) {
-        if (pImg.getAttribute("src") !== art.dataset.thumb) pImg.src = art.dataset.thumb;
-        preview.classList.add("is-on");
-      } else preview.classList.remove("is-on");
+      cursor.classList.toggle("is-hover", !!e.target.closest("a, button, .card, [role=button]"));
     }, { passive: true });
     document.addEventListener("mouseleave", () => cursor.classList.add("is-hidden"));
     document.addEventListener("mouseenter", () => cursor.classList.remove("is-hidden"));
 
     const loop = () => {
       cx += (mx - cx) * 0.35; cy += (my - cy) * 0.35;
-      px += (mx - px) * 0.12; py += (my - py) * 0.12;
       cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
-      preview.style.left = `${px}px`; preview.style.top = `${py}px`;
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
   }
 
+  /* ---------- hero wordmark: fit to container width ---------- */
+  const wm = $(".hero__wordmark");
+  const fitWordmark = () => {
+    wm.style.fontSize = "100px";
+    const cs = getComputedStyle(wm.parentElement);
+    const avail = wm.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const ratio = avail / wm.offsetWidth;
+    wm.style.fontSize = `${Math.floor(100 * ratio * 0.995)}px`;
+  };
+  window.addEventListener("resize", fitWordmark);
+  document.fonts?.ready.then(fitWordmark);
+
   /* ---------- init ---------- */
   renderAll();
+  fitWordmark();
   requestAnimationFrame(() => document.body.classList.add("is-loaded"));
 })();

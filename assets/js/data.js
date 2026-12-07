@@ -12,6 +12,8 @@ const SITE = {
     location: { vi: "Hồ Chí Minh, Việt Nam", en: "Ho Chi Minh City, Vietnam" },
     availability: { vi: "Nhận dự án từ Q4/2026", en: "Available from Q4 2026" },
     email: "hello@yourname.com",
+    phone: "+84 900 000 000",
+    photo: "assets/img/portrait.svg",
     cv: "assets/cv.pdf",
     socials: [
       { label: "LinkedIn", url: "https://www.linkedin.com/" },
@@ -22,6 +24,8 @@ const SITE = {
   },
 
   hero: {
+    // Chữ cực lớn ở đầu trang
+    wordmark: "Portfolio",
     // Dùng <em> để in nghiêng + tô màu nhấn
     headline: {
       vi: "Nội dung khiến người ta <em>dừng lướt</em> — và khiến con số <em>đi lên</em>.",
@@ -31,6 +35,38 @@ const SITE = {
       vi: "7 năm xây dựng chiến lược nội dung, dẫn dắt đội sáng tạo và triển khai chiến dịch đa kênh cho các thương hiệu FMCG, tài chính, lifestyle. Tôi kết nối insight văn hoá với mục tiêu kinh doanh.",
       en: "7 years shaping content strategy, leading creative teams and shipping multi-channel campaigns for FMCG, fintech and lifestyle brands. I connect cultural insight with business outcomes.",
     },
+  },
+
+  about: {
+    bio: {
+      vi: "Tôi là người làm nội dung với tư duy chiến lược: bắt đầu từ insight khán giả, kết thúc bằng con số kinh doanh. Hơn 7 năm qua, tôi dẫn dắt đội ngũ sáng tạo, xây dựng brand voice và vận hành hệ thống nội dung đa kênh cho các thương hiệu FMCG, tài chính và lifestyle.",
+      en: "I'm a content lead with a strategist's mindset: I start from audience insight and finish with business results. For 7+ years I've led creative teams, shaped brand voices and run multi-channel content systems for FMCG, fintech and lifestyle brands.",
+    },
+    bio2: {
+      vi: "Thế mạnh của tôi là biến một ý tưởng thành cả hệ sinh thái nội dung — từ big idea, kịch bản video ngắn đến lịch đăng, đo lường và tối ưu.",
+      en: "My strength is turning one idea into a whole content ecosystem, from the big idea and short-form scripts to calendars, measurement and optimisation.",
+    },
+  },
+
+  // Khối "More detail" — 4 cột đánh số
+  details: {
+    education: [
+      { title: { vi: "Cử nhân Quan hệ Công chúng", en: "B.A. in Public Relations" }, meta: "University Name · 2015 — 2019" },
+      { title: { vi: "Chứng chỉ Digital Marketing", en: "Digital Marketing Certificate" }, meta: "Google · 2021" },
+    ],
+    skills: [
+      { vi: "Chiến lược nội dung", en: "Content strategy" },
+      { vi: "Lên ý tưởng chiến dịch", en: "Campaign ideation" },
+      { vi: "Copywriting VI/EN", en: "Copywriting VI/EN" },
+      { vi: "Kịch bản video ngắn", en: "Short-form scripting" },
+      { vi: "Quản lý đội ngũ", en: "Team management" },
+      { vi: "Đo lường & báo cáo", en: "Analytics & reporting" },
+    ],
+    tools: ["Photoshop", "Illustrator", "CapCut", "Figma", "Canva", "Notion", "Meta Ads", "GA4"],
+    languages: [
+      { name: { vi: "Tiếng Việt", en: "Vietnamese" }, level: { vi: "Bản ngữ", en: "Native" } },
+      { name: { vi: "Tiếng Anh", en: "English" }, level: { vi: "Thành thạo (IELTS 7.5)", en: "Professional (IELTS 7.5)" } },
+    ],
   },
 
   stats: [
@@ -324,7 +360,16 @@ const SITE = {
   // Chữ cố định trên giao diện
   ui: {
     skip: { vi: "Bỏ qua tới nội dung", en: "Skip to content" },
+    navAbout: { vi: "Giới thiệu", en: "About" },
     navWork: { vi: "Dự án", en: "Work" },
+    aboutLabel: { vi: "Giới thiệu", en: "About" },
+    aboutTitle: { vi: "Về <em>tôi</em>", en: "About <em>me</em>" },
+    detailTitle: { vi: "Thông tin <em>chi tiết</em>", en: "More <em>detail</em>" },
+    education: { vi: "Học vấn", en: "Education" },
+    skills: { vi: "Kỹ năng", en: "Skills" },
+    tools: { vi: "Công cụ", en: "Tools" },
+    languages: { vi: "Ngôn ngữ", en: "Languages" },
+    readArticle: { vi: "Đọc bài", en: "Read" },
     navWriting: { vi: "Bài viết", en: "Writing" },
     navExperience: { vi: "Kinh nghiệm", en: "Experience" },
     navContact: { vi: "Liên hệ", en: "Contact" },
