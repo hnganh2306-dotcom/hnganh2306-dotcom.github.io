@@ -6,21 +6,17 @@
 
 const SITE = {
   profile: {
-    name: "Your Name",
-    nameShort: "Your Name",
-    role: { vi: "Senior Digital Content Strategist", en: "Senior Digital Content Strategist" },
-    location: { vi: "Hồ Chí Minh, Việt Nam", en: "Ho Chi Minh City, Vietnam" },
-    availability: { vi: "Nhận dự án từ Q4/2026", en: "Available from Q4 2026" },
-    email: "hello@yourname.com",
-    phone: "+84 900 000 000",
-    photo: "assets/img/portrait.svg",
+    name: "Ha Ngoc Anh (Amelia)",
+    nameShort: "Amelia",
+    role: { vi: "Digital Content Editor · Social Media", en: "Digital Content Editor · Social Media" },
+    location: { vi: "TP. Hồ Chí Minh, Việt Nam", en: "Ho Chi Minh City, Vietnam" },
+    availability: { vi: "Sẵn sàng cho cơ hội mới", en: "Open to new opportunities" },
+    email: "hnganh2306@gmail.com",
+    phone: "0933 900 748",
+    photo: "assets/img/portrait.jpg",
     cv: "assets/cv.pdf",
-    socials: [
-      { label: "LinkedIn", url: "https://www.linkedin.com/" },
-      { label: "Behance", url: "https://www.behance.net/" },
-      { label: "TikTok", url: "https://www.tiktok.com/" },
-      { label: "Instagram", url: "https://www.instagram.com/" },
-    ],
+    // Thêm link mạng xã hội, ví dụ: { label: "LinkedIn", url: "https://www.linkedin.com/in/..." }
+    socials: [],
   },
 
   hero: {
@@ -28,369 +24,391 @@ const SITE = {
     wordmark: "Portfolio",
     // Dùng <em> để in nghiêng + tô màu nhấn
     headline: {
-      vi: "Nội dung khiến người ta <em>dừng lướt</em> — và khiến con số <em>đi lên</em>.",
-      en: "Content that stops the <em>scroll</em> — and moves the <em>numbers</em>.",
+      vi: "Kể câu chuyện thương hiệu bằng <em>nội dung</em> — và chứng minh bằng <em>con số</em>.",
+      en: "Telling brand stories through <em>content</em> — and proving them with <em>numbers</em>.",
     },
     intro: {
-      vi: "7 năm xây dựng chiến lược nội dung, dẫn dắt đội sáng tạo và triển khai chiến dịch đa kênh cho các thương hiệu FMCG, tài chính, lifestyle. Tôi kết nối insight văn hoá với mục tiêu kinh doanh.",
-      en: "7 years shaping content strategy, leading creative teams and shipping multi-channel campaigns for FMCG, fintech and lifestyle brands. I connect cultural insight with business outcomes.",
+      vi: "Người làm marketing & truyền thông với kinh nghiệm thực chiến về Content Marketing và Social Media. Thế mạnh: storytelling, lập kế hoạch nội dung, social campaign và phân tích hiệu quả — trải dài từ luxury, beauty, fashion đến B2B.",
+      en: "Marketing and communications professional with hands-on experience in content marketing and social media. Strong in storytelling, content planning, social campaigns and performance analysis, across luxury, beauty, fashion and B2B.",
     },
   },
 
   about: {
     bio: {
-      vi: "Tôi là người làm nội dung với tư duy chiến lược: bắt đầu từ insight khán giả, kết thúc bằng con số kinh doanh. Hơn 7 năm qua, tôi dẫn dắt đội ngũ sáng tạo, xây dựng brand voice và vận hành hệ thống nội dung đa kênh cho các thương hiệu FMCG, tài chính và lifestyle.",
-      en: "I'm a content lead with a strategist's mindset: I start from audience insight and finish with business results. For 7+ years I've led creative teams, shaped brand voices and run multi-channel content systems for FMCG, fintech and lifestyle brands.",
+      vi: "Tôi là Hà Ngọc Anh (Amelia), hiện là Digital Content Editor & Social Media Executive tại WOWEEKEND Magazine và WJE Magazine. Tôi viết, biên tập và phân phối nội dung cho các thương hiệu trang sức, đồng hồ cao cấp, beauty và lifestyle.",
+      en: "I'm Ha Ngoc Anh (Amelia), currently Digital Content Editor & Social Media Executive at WOWEEKEND Magazine and WJE Magazine. I write, edit and distribute content for luxury jewelry and watch, beauty and lifestyle brands.",
     },
     bio2: {
-      vi: "Thế mạnh của tôi là biến một ý tưởng thành cả hệ sinh thái nội dung — từ big idea, kịch bản video ngắn đến lịch đăng, đo lường và tối ưu.",
-      en: "My strength is turning one idea into a whole content ecosystem, from the big idea and short-form scripts to calendars, measurement and optimisation.",
+      vi: "Tôi yêu việc xây dựng câu chuyện thương hiệu qua những nội dung sáng tạo và lấy khán giả làm trung tâm, từ bài viết chuẩn SEO, bài đăng social, video ngắn cho đến newsletter và quảng cáo trả phí, rồi dùng dữ liệu để tối ưu từng bước.",
+      en: "I love building brand stories through creative, audience-first content, from SEO articles, social posts and short videos to newsletters and paid social, and I use data to improve every step.",
     },
   },
 
-  // Khối "More detail" — 4 cột đánh số
-  details: {
-    education: [
-      { title: { vi: "Cử nhân Quan hệ Công chúng", en: "B.A. in Public Relations" }, meta: "University Name · 2015 — 2019" },
-      { title: { vi: "Chứng chỉ Digital Marketing", en: "Digital Marketing Certificate" }, meta: "Google · 2021" },
-    ],
-    skills: [
-      { vi: "Chiến lược nội dung", en: "Content strategy" },
-      { vi: "Lên ý tưởng chiến dịch", en: "Campaign ideation" },
-      { vi: "Copywriting VI/EN", en: "Copywriting VI/EN" },
-      { vi: "Kịch bản video ngắn", en: "Short-form scripting" },
-      { vi: "Quản lý đội ngũ", en: "Team management" },
-      { vi: "Đo lường & báo cáo", en: "Analytics & reporting" },
-    ],
-    tools: ["Photoshop", "Illustrator", "CapCut", "Figma", "Canva", "Notion", "Meta Ads", "GA4"],
-    languages: [
-      { name: { vi: "Tiếng Việt", en: "Vietnamese" }, level: { vi: "Bản ngữ", en: "Native" } },
-      { name: { vi: "Tiếng Anh", en: "English" }, level: { vi: "Thành thạo (IELTS 7.5)", en: "Professional (IELTS 7.5)" } },
-    ],
-  },
+  // Khối "More detail": các cột đánh số. type: "list" | "bullets" | "tools"
+  details: [
+    {
+      title: { vi: "Học vấn", en: "Education" },
+      type: "list",
+      items: [
+        {
+          title: { vi: "ĐH Khoa học Xã hội & Nhân văn, ĐHQG-HCM", en: "University of Social Sciences and Humanities, VNU-HCM" },
+          meta: { vi: "Văn hoá học · Chuyên ngành Văn hoá Truyền thông · 2022 — 2026", en: "Culturology · Major: Media Culture · 2022 — 2026" },
+        },
+      ],
+    },
+    {
+      title: { vi: "Kỹ năng chuyên môn", en: "Professional skills" },
+      type: "bullets",
+      items: [
+        { vi: "Content Marketing & Social Media", en: "Content Marketing & Social Media" },
+        { vi: "Lập kế hoạch nội dung & viết SEO", en: "Content Planning & SEO Writing" },
+        { vi: "Phân tích hiệu quả social", en: "Social Performance Analysis" },
+        { vi: "Nghiên cứu thị trường & đối thủ", en: "Market & Competitor Research" },
+      ],
+    },
+    {
+      title: { vi: "Kỹ năng mềm", en: "Soft skills" },
+      type: "bullets",
+      items: [
+        { vi: "Storytelling & tư duy sáng tạo", en: "Storytelling & Creative Thinking" },
+        { vi: "Giao tiếp & phối hợp", en: "Communication & Collaboration" },
+        { vi: "Quản lý thời gian & tổ chức", en: "Time Management & Organization" },
+        { vi: "Thích nghi & học nhanh", en: "Adaptability & Fast Learning" },
+        { vi: "Tư duy chiến lược & thuyết trình", en: "Strategic Thinking & Presentation" },
+      ],
+    },
+    {
+      title: { vi: "Công cụ", en: "Tools" },
+      type: "tools",
+      items: ["Canva", "Photoshop", "WordPress", "Google Workspace"],
+    },
+  ],
 
   stats: [
-    { value: "7+", label: { vi: "Năm kinh nghiệm", en: "Years in content" } },
-    { value: "250M+", label: { vi: "Lượt tiếp cận tự nhiên", en: "Organic reach" } },
-    { value: "45+", label: { vi: "Chiến dịch đã dẫn dắt", en: "Campaigns led" } },
-    { value: "8", label: { vi: "Thành viên đội ngũ quản lý", en: "Team members managed" } },
+    { value: "290+", label: { vi: "Bài viết đã xuất bản", en: "Articles published" } },
+    { value: "5.5M+", label: { vi: "Lượt xem trên social WJE", en: "Views on WJE social" } },
+    { value: "17K+", label: { vi: "Follower mới cho WJE", en: "New followers for WJE" } },
+    { value: "3", label: { vi: "Tạp chí đã làm nội dung", en: "Magazines written for" } },
   ],
 
   skills: [
-    "Content Strategy", "Campaign Concept", "Social-first Storytelling", "Copywriting VI/EN",
-    "Short-form Video", "Content Ops", "Brand Voice", "Performance Analytics", "Team Leadership",
+    "Content Marketing", "Social Media", "SEO Writing", "Content Planning", "Storytelling",
+    "Paid Social", "Performance Analysis", "Luxury · Beauty · Fashion", "Newsletter",
   ],
 
   categories: [
     { id: "all", label: { vi: "Tất cả", en: "All" } },
-    { id: "campaign", label: { vi: "Chiến dịch", en: "Campaign" } },
+    { id: "editorial", label: { vi: "Editorial & SEO", en: "Editorial & SEO" } },
     { id: "social", label: { vi: "Social", en: "Social" } },
-    { id: "video", label: { vi: "Video", en: "Video" } },
-    { id: "editorial", label: { vi: "Editorial", en: "Editorial" } },
+    { id: "ads", label: { vi: "Quảng cáo", en: "Paid Social" } },
+    { id: "newsletter", label: { vi: "Newsletter", en: "Newsletter" } },
+    { id: "event", label: { vi: "Sự kiện", en: "Events" } },
   ],
 
-  // Ảnh chụp màn hình sản phẩm: cover = ảnh đại diện, images = bộ sưu tập trong lightbox
+  // Ảnh chụp màn hình sản phẩm: cover = ảnh đại diện, images = bộ sưu tập trong lightbox.
+  // Ảnh hiện tại là placeholder — thay bằng ảnh chụp thật trong assets/img/work/.
   projects: [
     {
-      id: "tet-2026",
-      category: "campaign",
-      brand: "Lumen Coffee",
-      year: "2026",
-      title: { vi: "Tết 2026 — “Về Nhà Pha Cà Phê”", en: "Tet 2026 — “Brew It Home”" },
-      role: { vi: "Content Lead · Concept & Copy", en: "Content Lead · Concept & Copy" },
-      cover: "assets/img/work/p1-1.svg",
-      images: ["assets/img/work/p1-1.svg", "assets/img/work/p1-2.svg", "assets/img/work/p1-3.svg"],
-      metrics: [
-        { value: "32M", label: { vi: "Reach", en: "Reach" } },
-        { value: "+48%", label: { vi: "Engagement", en: "Engagement" } },
-      ],
-      challenge: {
-        vi: "Thương hiệu bị lu mờ giữa mùa Tết bão hoà quảng cáo, nhóm khách hàng 18–30 ít gắn bó.",
-        en: "The brand was drowned out in a saturated Tet season, with weak affinity among 18–30s.",
-      },
-      approach: {
-        vi: "Xây concept quanh khoảnh khắc pha cà phê cho bố mẹ ngày về quê; 1 hero film, 40+ social asset, UGC challenge trên TikTok.",
-        en: "Built the idea around brewing coffee for your parents when you come home; one hero film, 40+ social assets and a TikTok UGC challenge.",
-      },
-      result: {
-        vi: "32M reach, 12K bài UGC, doanh số kênh online tăng 27% so với Tết trước.",
-        en: "32M reach, 12K UGC entries, and online sales up 27% vs. the previous Tet.",
-      },
-      link: "https://example.com/case-study-tet",
-    },
-    {
-      id: "nova-always-on",
-      category: "social",
-      brand: "Nova Bank",
-      year: "2025",
-      title: { vi: "Always-on Social: Tài chính cho Gen Z", en: "Always-on Social: Money for Gen Z" },
-      role: { vi: "Content Strategist · Quản lý đội 4 người", en: "Content Strategist · Led a team of 4" },
-      cover: "assets/img/work/p2-1.svg",
-      images: ["assets/img/work/p2-1.svg", "assets/img/work/p2-2.svg", "assets/img/work/p2-3.svg"],
-      metrics: [
-        { value: "x3.2", label: { vi: "Follower", en: "Followers" } },
-        { value: "-35%", label: { vi: "CPA", en: "CPA" } },
-      ],
-      challenge: {
-        vi: "Giọng thương hiệu ngân hàng khô cứng, nội dung không tạo được đối thoại với người trẻ.",
-        en: "A stiff banking voice that failed to start conversations with young audiences.",
-      },
-      approach: {
-        vi: "Định nghĩa lại brand voice, xây content pillar & lịch 12 tuần, format meme-giáo dục và series “Lương về đâu?”.",
-        en: "Redefined the brand voice, built content pillars and a 12-week calendar, with edu-meme formats and the “Where did my salary go?” series.",
-      },
-      result: {
-        vi: "Follower tăng 3.2 lần trong 6 tháng, CPA mở tài khoản giảm 35%.",
-        en: "Followers grew 3.2x in 6 months, and account-opening CPA dropped 35%.",
-      },
-    },
-    {
-      id: "kite-ss25",
-      category: "video",
-      brand: "Kite Studio",
-      year: "2025",
-      title: { vi: "SS25 Lookbook — Series video ngắn", en: "SS25 Lookbook — Short-form series" },
-      role: { vi: "Creative Lead · Kịch bản & Chỉ đạo", en: "Creative Lead · Script & Direction" },
-      cover: "assets/img/work/p3-1.svg",
-      images: ["assets/img/work/p3-1.svg", "assets/img/work/p3-2.svg"],
-      metrics: [
-        { value: "18M", label: { vi: "Views", en: "Views" } },
-        { value: "62%", label: { vi: "Completion", en: "Completion" } },
-      ],
-      challenge: {
-        vi: "Ra mắt BST mới với ngân sách sản xuất giới hạn nhưng cần phủ nhiều nền tảng.",
-        en: "Launching a new collection on a tight production budget that still had to cover several platforms.",
-      },
-      approach: {
-        vi: "Một buổi quay — 24 video dọc, cấu trúc hook 1.5s, đo lường và tối ưu theo từng đợt.",
-        en: "One shoot day, 24 vertical cuts, 1.5-second hooks, and optimisation in weekly sprints.",
-      },
-      result: {
-        vi: "18M lượt xem, tỷ lệ xem hết 62%, BST cháy hàng size M sau 9 ngày.",
-        en: "18M views, a 62% completion rate, and size M sold out in 9 days.",
-      },
-      link: "https://example.com/kite-ss25",
-    },
-    {
-      id: "orbit-editorial",
+      id: "wje-seo",
       category: "editorial",
-      brand: "Orbit Telecom",
-      year: "2024",
-      title: { vi: "Orbit Journal — Nền tảng nội dung thương hiệu", en: "Orbit Journal — Branded editorial hub" },
-      role: { vi: "Managing Editor", en: "Managing Editor" },
-      cover: "assets/img/work/p4-1.svg",
-      images: ["assets/img/work/p4-1.svg", "assets/img/work/p4-2.svg"],
+      brand: "WJE Magazine",
+      year: "2025 — Now",
+      title: { vi: "WJE Magazine — Biên tập & SEO trang sức, đồng hồ cao cấp", en: "WJE Magazine — Luxury jewelry & watch editorial, SEO" },
+      role: { vi: "Digital Content Editor", en: "Digital Content Editor" },
+      cover: "assets/img/work/wje-seo.svg",
+      images: ["assets/img/work/wje-seo.svg"],
       metrics: [
-        { value: "1.4M", label: { vi: "Organic sessions/năm", en: "Organic sessions/yr" } },
-        { value: "120+", label: { vi: "Bài viết", en: "Articles" } },
+        { value: "160+", label: { vi: "Bài viết chuẩn SEO", en: "SEO articles" } },
       ],
       challenge: {
-        vi: "Website phụ thuộc quảng cáo trả phí, gần như không có traffic tự nhiên.",
-        en: "The website depended on paid media and had almost no organic traffic.",
+        vi: "Website tạp chí chuyên về trang sức, đồng hồ cao cấp và câu chuyện thương hiệu cần nguồn bài đều đặn, đúng chất luxury và có thứ hạng tìm kiếm.",
+        en: "A magazine website covering luxury jewelry, watches and brand stories needed a steady flow of articles that read as luxury and rank in search.",
       },
       approach: {
-        vi: "Xây editorial calendar theo cụm chủ đề SEO, quy trình biên tập 3 lớp, mạng lưới 10 cộng tác viên.",
-        en: "Built an SEO topic-cluster calendar, a three-layer editorial workflow and a network of 10 contributors.",
+        vi: "Viết và tối ưu SEO cho bài về trang sức, đồng hồ và câu chuyện thương hiệu; xây kế hoạch nội dung theo quý và đề xuất góc bài bắt trend dựa trên diễn biến thị trường luxury.",
+        en: "Wrote and SEO-optimized articles on jewelry, watches and brand stories; built quarterly content plans and pitched on-trend angles based on luxury market updates.",
       },
       result: {
-        vi: "1.4M phiên tự nhiên/năm, 30 từ khoá top 3 Google.",
-        en: "1.4M organic sessions a year and 30 keywords in Google's top 3.",
+        vi: "Hơn 160 bài viết được xuất bản trên website WJE Magazine.",
+        en: "160+ articles published on the WJE Magazine website.",
       },
-      link: "https://example.com/orbit-journal",
     },
     {
-      id: "saga-launch",
+      id: "wje-social",
       category: "social",
-      brand: "Saga Beauty",
-      year: "2024",
-      title: { vi: "Ra mắt dòng serum — KOC Program", en: "Serum launch — KOC Program" },
-      role: { vi: "Content Lead · KOL/KOC Strategy", en: "Content Lead · KOL/KOC Strategy" },
-      cover: "assets/img/work/p5-1.svg",
-      images: ["assets/img/work/p5-1.svg", "assets/img/work/p5-2.svg"],
+      brand: "WOWEEKEND · WJE",
+      year: "2025 — Now",
+      title: { vi: "WJE & WOWEEKEND — Phát triển kênh social", en: "WJE & WOWEEKEND — Growing the social channels" },
+      role: { vi: "Social Media Executive", en: "Social Media Executive" },
+      cover: "assets/img/work/wje-social.svg",
+      images: ["assets/img/work/wje-social.svg"],
       metrics: [
-        { value: "150", label: { vi: "KOC", en: "KOCs" } },
-        { value: "4.1x", label: { vi: "ROAS", en: "ROAS" } },
+        { value: "5.5M+", label: { vi: "Lượt xem", en: "Views" } },
+        { value: "17K+", label: { vi: "Follower mới", en: "New followers" } },
       ],
       challenge: {
-        vi: "Sản phẩm mới trong ngành hàng cạnh tranh, người dùng nghi ngờ review quảng cáo.",
-        en: "A new product in a crowded category where shoppers distrust paid reviews.",
+        vi: "Hai tạp chí với hai giọng thương hiệu riêng cần nội dung social nhất quán, đủ hấp dẫn để tăng độ phủ và lượng theo dõi.",
+        en: "Two magazines with distinct brand voices needed consistent social content that was engaging enough to grow reach and followers.",
       },
       approach: {
-        vi: "Brief mở cho 150 KOC thử 14 ngày thật, nội dung before/after minh bạch, tái sử dụng làm ads.",
-        en: "An open brief for 150 KOCs to run a real 14-day trial, transparent before/after content, repurposed as ads.",
+        vi: "Sản xuất nội dung social theo đúng brand voice từng tạp chí; tự thiết kế bài đăng và dựng video; theo dõi số liệu để điều chỉnh nội dung.",
+        en: "Produced social content in each magazine's brand voice, designed posts and edited videos myself, and tracked performance to refine the content.",
       },
       result: {
-        vi: "ROAS 4.1x, sản phẩm vào top 5 serum trên sàn TMĐT trong tháng ra mắt.",
-        en: "4.1x ROAS, and the serum entered the marketplace's top 5 in its launch month.",
+        vi: "Kênh social của WJE đạt hơn 5,5 triệu lượt xem và hơn 17 nghìn follower mới.",
+        en: "WJE's social channel reached 5.5M+ views and gained 17K+ new followers.",
       },
     },
     {
-      id: "foodfest",
-      category: "campaign",
-      brand: "Saigon Food Fest",
-      year: "2023",
-      title: { vi: "Saigon Food Fest — Nhận diện & nội dung sự kiện", en: "Saigon Food Fest — Event identity & content" },
-      role: { vi: "Content Strategist", en: "Content Strategist" },
-      cover: "assets/img/work/p6-1.svg",
-      images: ["assets/img/work/p6-1.svg", "assets/img/work/p6-2.svg"],
-      metrics: [
-        { value: "85K", label: { vi: "Khách tham dự", en: "Attendees" } },
-        { value: "9M", label: { vi: "Reach", en: "Reach" } },
-      ],
+      id: "paid-social",
+      category: "ads",
+      brand: "WOWEEKEND · WJE",
+      year: "2025 — Now",
+      title: { vi: "Quảng cáo social & tối ưu hiệu quả", en: "Paid social & performance optimisation" },
+      role: { vi: "Social Media Executive", en: "Social Media Executive" },
+      cover: "assets/img/work/paid-social.svg",
+      images: ["assets/img/work/paid-social.svg"],
+      metrics: [],
       challenge: {
-        vi: "Sự kiện năm đầu tiên, chưa có nhận biết và cộng đồng.",
-        en: "A first-year event with no awareness or community to build on.",
+        vi: "Cần khuếch đại nội dung tốt nhất tới đúng nhóm khán giả quan tâm đến luxury và lifestyle.",
+        en: "The best content needed amplifying to audiences interested in luxury and lifestyle.",
       },
       approach: {
-        vi: "Chuỗi nội dung “Món này của ai?” kể chuyện chủ quán, countdown 30 ngày, live coverage thời gian thực.",
-        en: "A “Whose dish is this?” series telling vendors' stories, a 30-day countdown and real-time live coverage.",
+        vi: "Thiết lập và theo dõi các chiến dịch quảng cáo trả phí trên social; phân tích hiệu quả để tối ưu nội dung và phân bổ.",
+        en: "Set up and monitored paid social campaigns, and analysed performance to optimise content and spend.",
+      },
+    },
+    {
+      id: "style-republik",
+      category: "editorial",
+      brand: "Style Republik",
+      year: "2025",
+      title: { vi: "Style Republik — Editorial beauty, lifestyle & fashion", en: "Style Republik — Beauty, lifestyle & fashion editorial" },
+      role: { vi: "Beauty & Lifestyle Content Editor", en: "Beauty & Lifestyle Content Editor" },
+      cover: "assets/img/work/style-republik.svg",
+      images: ["assets/img/work/style-republik.svg"],
+      metrics: [
+        { value: "130+", label: { vi: "Bài viết", en: "Articles" } },
+      ],
+      challenge: {
+        vi: "Tạp chí thời trang cần nội dung chuyên sâu, cập nhật xu hướng và đáp ứng cả bài PR cho thương hiệu đối tác.",
+        en: "A fashion magazine needed in-depth, on-trend content that also covered branded PR for partner brands.",
+      },
+      approach: {
+        vi: "Nghiên cứu và viết báo cáo xu hướng, phân tích kinh doanh và bài PR thương hiệu; duy trì quan hệ với agency PR và nhãn hàng; tham dự sự kiện ra mắt, họp báo để tìm sản phẩm và góc bài mới.",
+        en: "Researched and wrote trend reports, business analysis and branded PR content; maintained relationships with PR agencies and brands; attended launches and press events to source products and story angles.",
       },
       result: {
-        vi: "85K khách tham dự, vượt mục tiêu 40%.",
-        en: "85K attendees, 40% above target.",
+        vi: "Hơn 130 bài viết gồm báo cáo xu hướng, phân tích kinh doanh và bài PR thương hiệu.",
+        en: "130+ articles across trend reports, business analysis and branded PR.",
+      },
+    },
+    {
+      id: "ebasia",
+      category: "newsletter",
+      brand: "EBAsia",
+      year: "2024 — 2025",
+      title: { vi: "EBAsia — Newsletter phúc lợi nhân sự & social B2B", en: "EBAsia — Employee benefits newsletter & B2B social" },
+      role: { vi: "Digital Marketing Intern", en: "Digital Marketing Intern" },
+      cover: "assets/img/work/ebasia.svg",
+      images: ["assets/img/work/ebasia.svg"],
+      metrics: [
+        { value: "12.8K", label: { vi: "Lượt xem tự nhiên (Facebook)", en: "Organic views (Facebook)" } },
+        { value: "+21.1%", label: { vi: "Impressions LinkedIn", en: "LinkedIn impressions" } },
+      ],
+      challenge: {
+        vi: "Tiếp cận nhóm khán giả HR và chủ doanh nghiệp, một nhóm B2B khó tính, với chủ đề phúc lợi nhân viên tại châu Á.",
+        en: "Reaching a demanding B2B audience of HR leaders and business owners with employee-benefits content for Asia.",
+      },
+      approach: {
+        vi: "Viết newsletter hằng tuần và nội dung social; nghiên cứu xu hướng ngành và nội dung đối thủ để chọn chủ đề; quản lý các trang WordPress, gồm bộ hướng dẫn phúc lợi nhân viên theo từng quốc gia châu Á.",
+        en: "Wrote a weekly newsletter and social content; researched industry trends and competitor content to choose topics; managed WordPress pages, including the Asia employee-benefits country guides.",
+      },
+      result: {
+        vi: "12,8 nghìn lượt xem tự nhiên trên Facebook và 3.002 lượt hiển thị tự nhiên trên LinkedIn (tăng 21,1%).",
+        en: "12.8K organic views on Facebook and 3,002 organic impressions on LinkedIn (+21.1%).",
+      },
+    },
+    {
+      id: "demad",
+      category: "social",
+      brand: "DEMAD Agency",
+      year: "2024",
+      title: { vi: "DEMAD — Nội dung social đa ngành hàng", en: "DEMAD — Social content across industries" },
+      role: { vi: "Freelance Content Writer", en: "Freelance Content Writer" },
+      cover: "assets/img/work/demad.svg",
+      images: ["assets/img/work/demad.svg"],
+      metrics: [
+        { value: "5", label: { vi: "Ngành hàng", en: "Industries" } },
+      ],
+      challenge: {
+        vi: "Mỗi khách hàng của agency một ngành, một giọng điệu: spa & làm đẹp, ô tô, đồng phục y tế, quà tặng doanh nghiệp và F&B.",
+        en: "Every agency client had its own industry and voice: spa & beauty, automotive, medical apparel, corporate gifting and F&B.",
+      },
+      approach: {
+        vi: "Viết nội dung social bám sát tone of voice từng thương hiệu và brief hình ảnh cho designer.",
+        en: "Wrote social content in each brand's tone of voice and briefed designers on the visuals.",
+      },
+    },
+    {
+      id: "sr-events",
+      category: "event",
+      brand: "SR Fashion Business School",
+      year: "2025",
+      title: { vi: "SR Fashion Business School — Sự kiện & nội dung hình ảnh", en: "SR Fashion Business School — Events & visual coverage" },
+      role: { vi: "Event Supporter", en: "Event Supporter" },
+      cover: "assets/img/work/sr-events.svg",
+      images: ["assets/img/work/sr-events.svg"],
+      metrics: [],
+      challenge: {
+        vi: "Các show thời trang và sự kiện của trường cần vận hành trơn tru và có nội dung đăng tải kịp thời.",
+        en: "Fashion shows and school events needed smooth operations and timely content for social channels.",
+      },
+      approach: {
+        vi: "Điều phối vận hành tại sự kiện; chụp và dựng ảnh, video sự kiện cho các kênh social.",
+        en: "Coordinated on-site operations, and shot and edited event photos and videos for social channels.",
       },
     },
   ],
 
-  // Các bài viết có link ngoài
-  articles: [
-    {
-      year: "2026", outlet: "Brands Vietnam",
-      title: { vi: "Vì sao nội dung “lo-fi” đang đánh bại sản xuất lớn trên TikTok", en: "Why lo-fi content is beating big productions on TikTok" },
-      url: "https://example.com/article-1", thumb: "assets/img/work/a1.svg",
-    },
-    {
-      year: "2025", outlet: "Advertising Vietnam",
-      title: { vi: "Xây content ops cho đội 8 người: quy trình, công cụ và bài học", en: "Building content ops for an 8-person team: process, tools, lessons" },
-      url: "https://example.com/article-2", thumb: "assets/img/work/a2.svg",
-    },
-    {
-      year: "2025", outlet: "Medium",
-      title: { vi: "Brand voice không phải là bộ quy tắc — nó là một nhân vật", en: "Brand voice isn't a rulebook — it's a character" },
-      url: "https://example.com/article-3", thumb: "assets/img/work/a3.svg",
-    },
-    {
-      year: "2024", outlet: "Orbit Journal",
-      title: { vi: "Thế hệ Z và mối quan hệ phức tạp với tiền bạc", en: "Gen Z and their complicated relationship with money" },
-      url: "https://example.com/article-4", thumb: "assets/img/work/a4.svg",
-    },
-    {
-      year: "2023", outlet: "LinkedIn",
-      title: { vi: "Đo lường content: bỏ vanity metrics, nhìn vào điều gì?", en: "Measuring content: beyond vanity metrics" },
-      url: "https://example.com/article-5", thumb: "assets/img/work/a5.svg",
-    },
-  ],
+  // Bài viết có link ngoài, hiển thị dạng thẻ. Mục này tự ẩn khi danh sách trống.
+  // Ví dụ: { year: "2025", outlet: "WJE Magazine", title: { vi: "...", en: "..." }, url: "https://...", thumb: "assets/img/work/bai-1.jpg" }
+  articles: [],
 
   experience: [
     {
-      period: "2024 — Now",
-      company: "Northstar Creative Agency",
-      role: { vi: "Head of Content", en: "Head of Content" },
-      scope: { vi: "Đội 8 người · 6 khách hàng retainer · Ngân sách nội dung ~$1.2M/năm", en: "Team of 8 · 6 retainer clients · ~$1.2M/yr content budget" },
-      points: [
-        { vi: "Xây dựng khung chiến lược nội dung dùng chung cho toàn agency.", en: "Built the agency-wide content strategy framework." },
-        { vi: "Giữ chân 100% khách hàng retainer, mở rộng 2 hợp đồng lớn.", en: "Retained 100% of retainer clients and expanded 2 major accounts." },
+      period: { vi: "10/2025 — Nay", en: "Oct 2025 — Present" },
+      company: "Hoang Gia Phan · WOWEEKEND & WJE Magazine",
+      roles: [
+        {
+          title: { vi: "Digital Content Editor", en: "Digital Content Editor" },
+          points: [
+            { vi: "Viết và tối ưu SEO hơn 160 bài về trang sức, đồng hồ cao cấp và câu chuyện thương hiệu.", en: "Wrote and SEO-optimized 160+ articles on luxury jewelry, watches and brand stories." },
+            { vi: "Lập kế hoạch nội dung theo quý, đề xuất góc bài bắt trend thị trường luxury.", en: "Built quarterly content plans and pitched on-trend angles from the luxury market." },
+          ],
+        },
+        {
+          title: { vi: "Social Media Executive", en: "Social Media Executive" },
+          points: [
+            { vi: "Kênh social WJE đạt hơn 5,5 triệu lượt xem và hơn 17 nghìn follower mới.", en: "WJE's social channel reached 5.5M+ views and 17K+ new followers." },
+            { vi: "Thiết kế bài đăng, dựng video; chạy và theo dõi quảng cáo social; phân tích hiệu quả.", en: "Designed posts and edited videos; ran and monitored paid social; analysed performance." },
+          ],
+        },
       ],
     },
     {
-      period: "2022 — 2024",
-      company: "Nova Bank",
-      role: { vi: "Senior Content Lead", en: "Senior Content Lead" },
-      scope: { vi: "Đội 4 người · Social, Web, CRM", en: "Team of 4 · Social, Web, CRM" },
-      points: [
-        { vi: "Tái định vị brand voice cho phân khúc khách hàng trẻ.", en: "Repositioned the brand voice for younger customers." },
-        { vi: "Giảm 35% CPA qua nội dung tự nhiên và creative testing.", en: "Cut CPA by 35% through organic content and creative testing." },
+      period: { vi: "04/2025 — 11/2025", en: "Apr 2025 — Nov 2025" },
+      company: "STYRE GROUP · Style Republik & SR Fashion Business School",
+      roles: [
+        {
+          title: { vi: "Beauty & Lifestyle Content Editor", en: "Beauty & Lifestyle Content Editor" },
+          points: [
+            { vi: "Hơn 130 bài viết: báo cáo xu hướng, phân tích kinh doanh, bài PR thương hiệu.", en: "130+ articles: trend reports, business analysis and branded PR." },
+            { vi: "Duy trì quan hệ với agency PR và nhãn hàng; tham dự sự kiện ra mắt, họp báo.", en: "Maintained PR agency and brand relationships; attended launches and press events." },
+          ],
+        },
+        {
+          title: { vi: "Event Supporter · Teaching Assistant", en: "Event Supporter · Teaching Assistant" },
+          points: [
+            { vi: "Điều phối show thời trang, sự kiện; chụp và dựng ảnh, video cho social.", en: "Coordinated fashion shows and events; shot and edited photos and videos for social." },
+            { vi: "Chuẩn bị tài liệu lớp học, theo dõi chuyên cần và học viên.", en: "Prepared class materials, tracked attendance and followed up with students." },
+          ],
+        },
       ],
     },
     {
-      period: "2020 — 2022",
-      company: "Lumen Coffee",
-      role: { vi: "Content Strategist", en: "Content Strategist" },
-      scope: { vi: "Chiến dịch mùa vụ · Social-first", en: "Seasonal campaigns · Social-first" },
-      points: [
-        { vi: "Dẫn dắt 12 chiến dịch mùa vụ, trong đó 3 chiến dịch đạt giải trong ngành.", en: "Led 12 seasonal campaigns, 3 of which won industry awards." },
+      period: { vi: "12/2024 — 03/2025", en: "Dec 2024 — Mar 2025" },
+      company: "EBAsia by Tenzing Pacific Services",
+      roles: [
+        {
+          title: { vi: "Digital Marketing Intern", en: "Digital Marketing Intern" },
+          points: [
+            { vi: "Newsletter hằng tuần và nội dung social cho HR và chủ doanh nghiệp: 12,8 nghìn lượt xem tự nhiên trên Facebook, 3.002 lượt hiển thị LinkedIn (+21,1%).", en: "Weekly newsletter and social content for HR and business owners: 12.8K organic Facebook views, 3,002 LinkedIn impressions (+21.1%)." },
+            { vi: "Quản lý trang WordPress, gồm bộ hướng dẫn phúc lợi nhân viên theo quốc gia châu Á.", en: "Managed WordPress pages, including the Asia employee-benefits country guides." },
+          ],
+        },
       ],
     },
     {
-      period: "2019 — 2020",
-      company: "Orbit Media",
-      role: { vi: "Content Specialist", en: "Content Specialist" },
-      scope: { vi: "Editorial · SEO", en: "Editorial · SEO" },
-      points: [
-        { vi: "Viết và biên tập 200+ bài viết, xây quy trình SEO nội bộ.", en: "Wrote and edited 200+ articles and set up the in-house SEO workflow." },
+      period: { vi: "01/2024 — 03/2024", en: "Jan 2024 — Mar 2024" },
+      company: "DEMAD Agency",
+      roles: [
+        {
+          title: { vi: "Freelance Content Writer", en: "Freelance Content Writer" },
+          points: [
+            { vi: "Nội dung social cho spa & làm đẹp, ô tô, đồng phục y tế, quà tặng doanh nghiệp và F&B.", en: "Social content for spa & beauty, automotive, medical apparel, corporate gifting and F&B." },
+            { vi: "Bám sát tone of voice từng thương hiệu và brief hình ảnh cho designer.", en: "Matched each brand's tone of voice and briefed designers on visuals." },
+          ],
+        },
       ],
     },
   ],
 
   capabilities: [
     {
-      title: { vi: "Chiến lược nội dung", en: "Content Strategy" },
-      desc: { vi: "Audience insight, content pillar, kiến trúc kênh và lộ trình theo mục tiêu kinh doanh.", en: "Audience insight, content pillars, channel architecture and roadmaps tied to business goals." },
-      tools: ["Research", "Pillars", "Roadmap"],
+      title: { vi: "Content Marketing & Social", en: "Content Marketing & Social" },
+      desc: { vi: "Sản xuất nội dung social theo brand voice, từ bài đăng, carousel đến video ngắn, để tăng độ phủ và follower.", en: "Social content in the brand's voice, from posts and carousels to short video, built to grow reach and followers." },
+      tools: ["Facebook", "Instagram", "TikTok", "LinkedIn"],
     },
     {
-      title: { vi: "Ý tưởng & Copywriting", en: "Concept & Copywriting" },
-      desc: { vi: "Big idea chiến dịch, kịch bản video ngắn, copy song ngữ VI/EN chuẩn brand voice.", en: "Campaign big ideas, short-form scripts and on-voice bilingual VI/EN copy." },
-      tools: ["Big idea", "Scripts", "VI / EN"],
+      title: { vi: "Editorial & SEO Writing", en: "Editorial & SEO Writing" },
+      desc: { vi: "Bài viết chuyên sâu, chuẩn SEO về luxury, beauty, fashion; báo cáo xu hướng và bài PR thương hiệu.", en: "In-depth, SEO-ready articles on luxury, beauty and fashion; trend reports and branded PR." },
+      tools: ["SEO", "WordPress", "PR"],
     },
     {
-      title: { vi: "Content Ops", en: "Content Ops" },
-      desc: { vi: "Quy trình sản xuất, duyệt, lịch nội dung và hệ thống hoá để scale đội ngũ.", en: "Production, approvals, calendars, and the systems that let a team scale." },
-      tools: ["Notion", "Asana", "Airtable"],
+      title: { vi: "Lập kế hoạch nội dung", en: "Content Planning" },
+      desc: { vi: "Kế hoạch nội dung theo quý, lịch đăng và đề xuất góc bài dựa trên diễn biến thị trường.", en: "Quarterly content plans, calendars and story angles drawn from market movements." },
+      tools: ["Content calendar", "Google Workspace"],
     },
     {
-      title: { vi: "Lãnh đạo đội ngũ", en: "Team Leadership" },
-      desc: { vi: "Tuyển dụng, coaching, feedback sáng tạo và làm việc với C-level, agency đối tác.", en: "Hiring, coaching, creative feedback, and working with C-level stakeholders and partner agencies." },
-      tools: ["Hiring", "Coaching", "Stakeholders"],
+      title: { vi: "Quảng cáo & Phân tích", en: "Paid Social & Analytics" },
+      desc: { vi: "Thiết lập, theo dõi quảng cáo social và dùng số liệu hiệu quả để tối ưu nội dung.", en: "Setting up and monitoring paid social, and using performance data to optimise content." },
+      tools: ["Paid social", "Reporting"],
     },
     {
-      title: { vi: "Đo lường & Tối ưu", en: "Analytics & Optimisation" },
-      desc: { vi: "Thiết lập KPI, dashboard, A/B test creative và báo cáo ra insight hành động.", en: "KPI frameworks, dashboards, creative A/B tests and reporting that leads to action." },
-      tools: ["GA4", "Looker Studio", "Meta/TikTok Ads"],
+      title: { vi: "Nghiên cứu thị trường", en: "Market & Competitor Research" },
+      desc: { vi: "Theo dõi xu hướng ngành và nội dung đối thủ để định hướng chủ đề newsletter và social.", en: "Tracking industry trends and competitor content to steer newsletter and social topics." },
+      tools: ["Trends", "Benchmarking"],
     },
     {
-      title: { vi: "Sản xuất đa định dạng", en: "Multi-format Production" },
-      desc: { vi: "Video dọc, carousel, key visual, bài PR, newsletter — làm việc sát với designer & editor.", en: "Vertical video, carousels, key visuals, PR and newsletters, working closely with designers and editors." },
-      tools: ["CapCut", "Figma", "Canva"],
+      title: { vi: "Hình ảnh & Video", en: "Visual & Video" },
+      desc: { vi: "Tự thiết kế bài đăng, chụp và dựng ảnh, video sự kiện; brief hình ảnh cho designer.", en: "Designing posts, shooting and editing event photos and video, and briefing designers." },
+      tools: ["Canva", "Photoshop"],
     },
   ],
 
-  clients: ["Lumen Coffee", "Nova Bank", "Kite Studio", "Orbit Telecom", "Saga Beauty", "Saigon Food Fest", "Northstar"],
+  clients: ["WJE Magazine", "WOWEEKEND", "Style Republik", "SR Fashion Business School", "EBAsia", "DEMAD Agency"],
 
   // Chữ cố định trên giao diện
   ui: {
     skip: { vi: "Bỏ qua tới nội dung", en: "Skip to content" },
     navAbout: { vi: "Giới thiệu", en: "About" },
     navWork: { vi: "Dự án", en: "Work" },
-    aboutLabel: { vi: "Giới thiệu", en: "About" },
-    aboutTitle: { vi: "Về <em>tôi</em>", en: "About <em>me</em>" },
-    detailTitle: { vi: "Thông tin <em>chi tiết</em>", en: "More <em>detail</em>" },
-    education: { vi: "Học vấn", en: "Education" },
-    skills: { vi: "Kỹ năng", en: "Skills" },
-    tools: { vi: "Công cụ", en: "Tools" },
-    languages: { vi: "Ngôn ngữ", en: "Languages" },
-    readArticle: { vi: "Đọc bài", en: "Read" },
     navWriting: { vi: "Bài viết", en: "Writing" },
     navExperience: { vi: "Kinh nghiệm", en: "Experience" },
     navContact: { vi: "Liên hệ", en: "Contact" },
-    letsTalk: { vi: "Trò chuyện", en: "Let's talk" },
+    aboutLabel: { vi: "Giới thiệu", en: "About" },
+    aboutTitle: { vi: "Về <em>tôi</em>", en: "About <em>me</em>" },
+    detailTitle: { vi: "Thông tin <em>chi tiết</em>", en: "More <em>detail</em>" },
+    readArticle: { vi: "Đọc bài", en: "Read" },
+    letsTalk: { vi: "Liên hệ", en: "Let's talk" },
     ctaWork: { vi: "Xem dự án", en: "View work" },
     ctaCv: { vi: "Tải CV", en: "Download CV" },
     workLabel: { vi: "Dự án tiêu biểu", en: "Selected Work" },
-    workTitle: { vi: "Những dự án <em>tạo ra khác biệt</em>", en: "Work that <em>made a dent</em>" },
+    workTitle: { vi: "Dự án <em>tiêu biểu</em>", en: "Selected <em>work</em>" },
     writingLabel: { vi: "Bài viết", en: "Writing" },
-    writingTitle: { vi: "Suy nghĩ, <em>viết ra</em>", en: "Thinking, <em>out loud</em>" },
+    writingTitle: { vi: "Bài viết <em>đã đăng</em>", en: "Published <em>stories</em>" },
     expLabel: { vi: "Kinh nghiệm", en: "Experience" },
     expTitle: { vi: "Hành trình <em>đến nay</em>", en: "The road <em>so far</em>" },
     capLabel: { vi: "Năng lực", en: "Capabilities" },
     capTitle: { vi: "Tôi có thể <em>giúp gì</em>", en: "How I can <em>help</em>" },
-    clientsLabel: { vi: "Thương hiệu đã đồng hành", en: "Brands I've worked with" },
+    clientsLabel: { vi: "Thương hiệu & tạp chí đã đồng hành", en: "Brands & magazines I've worked with" },
     contactLabel: { vi: "Liên hệ", en: "Contact" },
-    contactTitle: { vi: "Cùng làm điều gì đó <em>đáng để chia sẻ</em>.", en: "Let's make something <em>worth sharing</em>." },
+    contactTitle: { vi: "Cùng kể một câu chuyện <em>đáng để chia sẻ</em>.", en: "Let's tell a story <em>worth sharing</em>." },
     viewCase: { vi: "Xem case study", en: "View case" },
     visitLink: { vi: "Xem bản gốc", en: "View live" },
-    challenge: { vi: "Thách thức", en: "Challenge" },
-    approach: { vi: "Giải pháp", en: "Approach" },
+    challenge: { vi: "Bối cảnh", en: "Context" },
+    approach: { vi: "Tôi đã làm", en: "What I did" },
     result: { vi: "Kết quả", en: "Result" },
     footerNote: { vi: "Thiết kế & xây dựng với sự tỉ mỉ", en: "Designed & built with care" },
     backTop: { vi: "Lên đầu trang ↑", en: "Back to top ↑" },

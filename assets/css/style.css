@@ -259,9 +259,9 @@ em { font-style: italic; }
 .job__dot { position: absolute; top: 0; left: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
 .job:first-child .job__dot { background: var(--accent); box-shadow: 0 0 0 6px rgba(212, 255, 58, 0.15); }
 .job__period { color: var(--muted); }
-.job__role { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(22px, 2vw, 28px); line-height: 1.05; letter-spacing: -0.02em; margin-top: 10px; }
-.job__company { color: var(--accent); margin-top: 6px; font-size: 15px; font-weight: 500; }
-.job__scope { font-size: 13px; color: var(--fg); margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.job__company { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.1; letter-spacing: -0.02em; margin-top: 10px; }
+.job__block { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.job__role { color: var(--accent); font-size: 15px; font-weight: 500; }
 .job__points li { color: var(--muted); font-size: 14px; padding-left: 18px; position: relative; margin-top: 8px; }
 .job__points li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
 

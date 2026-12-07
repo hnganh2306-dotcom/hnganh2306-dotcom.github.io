@@ -11,7 +11,7 @@ Toàn bộ nội dung nằm trong **`assets/js/data.js`**. Mỗi đoạn chữ c
 | Tên, email, SĐT, ảnh chân dung, CV, mạng xã hội | `profile` |
 | Chữ PORTFOLIO lớn, tiêu đề & giới thiệu | `hero` (dùng `<em>` để tô màu nhấn) |
 | Đoạn giới thiệu bản thân | `about` |
-| Học vấn, kỹ năng, công cụ, ngôn ngữ | `details` |
+| Các cột "More detail" (học vấn, kỹ năng, công cụ…) | `details` |
 | Số liệu nổi bật | `stats` |
 | Dự án (ảnh chụp màn hình) | `projects` |
 | Bài viết có link ngoài | `articles` |
@@ -43,6 +43,7 @@ Tên và title của trang cũng nằm trong `<head>` của `index.html` (dùng 
 ```
 
 ### Thêm bài viết
+Mục "Bài viết" tự ẩn khi danh sách `articles` trống, và tự hiện khi có ít nhất 1 bài.
 ```js
 { year: "2026", outlet: "Tên báo", title: { vi: "...", en: "..." }, url: "https://...", thumb: "assets/img/work/anh.jpg" }
 ```

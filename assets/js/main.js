@@ -85,21 +85,23 @@
   }
 
   function renderDetails() {
-    const d = SITE.details;
-    const col = (n, key, body) => `
+    const body = (c) => {
+      if (c.type === "tools") return `<ul class="detail__tools">${c.items.map((s) => `<li>${esc(t(s))}</li>`).join("")}</ul>`;
+      if (c.type === "list") return `<ul class="detail__list">${c.items.map((e) => `<li><b>${esc(t(e.title))}</b><span>${esc(t(e.meta))}</span></li>`).join("")}</ul>`;
+      return `<ul class="detail__bullets">${c.items.map((s) => `<li>${esc(t(s))}</li>`).join("")}</ul>`;
+    };
+    $("#details").innerHTML = SITE.details.map((c, i) => `
       <div class="detail reveal">
-        <div class="detail__head"><span class="detail__num">${n}</span><h4>${esc(ui(key))}</h4></div>
-        ${body}
-      </div>`;
-    $("#details").innerHTML = [
-      col(1, "education", `<ul class="detail__list">${d.education.map((e) => `<li><b>${esc(t(e.title))}</b><span>${esc(e.meta)}</span></li>`).join("")}</ul>`),
-      col(2, "skills", `<ul class="detail__bullets">${d.skills.map((s) => `<li>${esc(t(s))}</li>`).join("")}</ul>`),
-      col(3, "tools", `<ul class="detail__tools">${d.tools.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`),
-      col(4, "languages", `<ul class="detail__list">${d.languages.map((l) => `<li><b>${esc(t(l.name))}</b><span>${esc(t(l.level))}</span></li>`).join("")}</ul>`),
-    ].join("");
+        <div class="detail__head"><span class="detail__num">${i + 1}</span><h4>${esc(t(c.title))}</h4></div>
+        ${body(c)}
+      </div>`).join("");
   }
 
   function renderArticles() {
+    // hide the section (and its nav links) until articles are added
+    const empty = !SITE.articles.length;
+    $("#writing").hidden = empty;
+    $$('a[href="#writing"]').forEach((a) => { a.hidden = empty; });
     $("#articles").innerHTML = SITE.articles.map((a) => `
       <li class="article reveal">
         <a href="${esc(a.url)}" target="_blank" rel="noopener">
@@ -115,11 +117,13 @@
     $("#timeline").innerHTML = SITE.experience.map((j) => `
       <li class="job reveal">
         <span class="job__dot" aria-hidden="true"></span>
-        <p class="job__period mono">${esc(j.period)}</p>
-        <h3 class="job__role">${esc(t(j.role))}</h3>
-        <p class="job__company">${esc(j.company)}</p>
-        <p class="job__scope">${esc(t(j.scope))}</p>
-        <ul class="job__points">${j.points.map((pt) => `<li>${esc(t(pt))}</li>`).join("")}</ul>
+        <p class="job__period mono">${esc(t(j.period))}</p>
+        <h3 class="job__company">${esc(j.company)}</h3>
+        ${j.roles.map((r) => `
+          <div class="job__block">
+            <p class="job__role">${esc(t(r.title))}</p>
+            <ul class="job__points">${r.points.map((pt) => `<li>${esc(t(pt))}</li>`).join("")}</ul>
+          </div>`).join("")}
       </li>`).join("");
   }
 
@@ -134,8 +138,19 @@
   }
 
   function renderSocials() {
+    $("#socials").hidden = !SITE.profile.socials.length;
     $("#socials").innerHTML = SITE.profile.socials.map((s) =>
       `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} <span aria-hidden="true">↗</span></a></li>`).join("");
+  }
+
+  // number visible sections and nav links in order: 01, 02, ...
+  function renumber() {
+    const pad = (n) => String(n).padStart(2, "0");
+    $$("main > section").filter((s) => !s.hidden).flatMap((s) => $$(".sec-num", s))
+      .forEach((el, i) => { el.textContent = pad(i + 1); });
+    [".nav__links a", ".mobile-menu a"].forEach((sel) => {
+      $$(sel).filter((a) => !a.hidden).forEach((a, i) => { $(".num, em", a).textContent = pad(i + 1); });
+    });
   }
 
   function renderAll() {
@@ -150,6 +165,7 @@
     renderTimeline();
     renderCaps();
     renderSocials();
+    renumber();
     observeReveal();
     if (lb.project != null) renderLightboxInfo();
   }
