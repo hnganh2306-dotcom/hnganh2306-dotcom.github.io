@@ -33,15 +33,15 @@ const SITE = {
     },
   },
 
-  /* Logo các nơi đã làm (assets/img/brands). logo = file logo chữ, icon = biểu tượng vuông,
-     bg = màu nền ô logo (mặc định nền giấy), scale = phóng to logo nhỏ, không có logo thì hiện tên bằng chữ. */
+  /* Logo các nơi đã làm (assets/img/brands), url = website (bấm vào logo).
+     Logo đã tách nền, bản sáng cho nền tối; scale = phóng to logo nhỏ. */
   brands: {
     wow: { name: "WOWEEKEND", logo: "assets/img/brands/wowweekend.svg", url: "https://wowweekend.vn/" },
-    wje: { name: "WJE Magazine", logo: "assets/img/brands/wje.svg", tagline: "The Jewelry Edition", url: "https://jewelry.wowweekend.vn/" },
-    sr: { name: "Style Republik", logo: "assets/img/brands/stylerepublik.svg", scale: 1.9, url: "https://stylerepublik.vn/" },
-    srs: { name: "SR Fashion Business School", icon: "assets/img/brands/sr-icon.svg", tagline: "by Style Republik" },
-    eb: { name: "EBAsia", logo: "assets/img/brands/ebasia.png", bg: "#47445f", scale: 1.5 },
-    demad: { name: "DEMAD Agency" },
+    wje: { name: "WJE Magazine", logo: "assets/img/brands/wje.png", scale: 1.5, url: "https://jewelry.wowweekend.vn/" },
+    sr: { name: "Style Republik", logo: "assets/img/brands/stylerepublik.svg", scale: 1.6, url: "https://stylerepublik.vn/" },
+    srs: { name: "SR Fashion Business School", logo: "assets/img/brands/sr-school.png", scale: 2 },
+    eb: { name: "EBAsia", logo: "assets/img/brands/ebasia.png", scale: 1.3 },
+    demad: { name: "DEMAD Agency", logo: "assets/img/brands/demad.png", scale: 1.3 },
   },
 
   about: {
@@ -90,14 +90,14 @@ const SITE = {
     },
   ],
 
-  // Công cụ có logo màu: icon = file assets/img/tools/<icon>.svg (null = huy hiệu chữ).
+  // Công cụ có logo màu: icon = file trong assets/img/tools (không ghi đuôi thì là .svg).
   tools: [
     {
       label: { vi: "Thiết kế & video", en: "Design & video" },
       items: [
         { name: "Canva", icon: "canva", color: "#00C4CC" },
         { name: "Photoshop", icon: "photoshop", color: "#31A8FF" },
-        { name: "CapCut", icon: null, badge: "Cc", color: "#25F4EE" },
+        { name: "CapCut", icon: "capcut.png" },
       ],
     },
     {
@@ -255,7 +255,7 @@ const SITE = {
     {
       id: "sr",
       name: "Style Republik",
-      org: { vi: "Tạp chí Style Republik & SR Fashion Business School (trực thuộc Style Republik)", en: "Style Republik magazine & SR Fashion Business School (part of Style Republik)" },
+      org: { vi: "STYRE GROUP · Tạp chí Style Republik & SR Fashion Business School (trực thuộc Style Republik)", en: "STYRE GROUP · Style Republik magazine & SR Fashion Business School (part of Style Republik)" },
       brands: ["sr", "srs"],
       period: { vi: "04/2025 - 11/2025", en: "Apr 2025 - Nov 2025" },
       visual: "assets/img/work/sr/digital-cover.jpg",
@@ -467,7 +467,6 @@ const SITE = {
     navWork: { vi: "Kinh nghiệm & dự án", en: "Experience & work" },
     navCaps: { vi: "Năng lực", en: "Capabilities" },
     navContact: { vi: "Liên hệ", en: "Contact" },
-    themeToggle: { vi: "Đổi giao diện sáng/tối", en: "Toggle light/dark theme" },
     letsTalk: { vi: "Liên hệ", en: "Let's talk" },
     ctaWork: { vi: "Xem dự án", en: "View work" },
     ctaCv: { vi: "Tải CV", en: "Download CV" },

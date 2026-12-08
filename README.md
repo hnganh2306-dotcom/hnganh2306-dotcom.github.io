@@ -5,7 +5,7 @@ Website tĩnh (HTML/CSS/JS thuần, không cần build), deploy miễn phí trê
 - `index.html`: trang chủ (hero + liên hệ, con số nổi bật, giới thiệu & công cụ, kinh nghiệm & dự án, năng lực, liên hệ).
 - `work.html?w=<id nơi làm việc>[&g=<id nhóm>]`: trang chi tiết một nơi làm việc, mỗi nhóm nội dung là một tab.
 - `work.html?type=<editorial|pr|social|newsletter|event>`: tổng hợp một loại nội dung từ mọi nơi làm việc.
-- Giao diện sáng/tối: mặc định theo cài đặt thiết bị, người xem bấm nút mặt trăng/mặt trời để đổi (trình duyệt ghi nhớ).
+- Chỉ dùng giao diện tối. Logo nơi làm việc là bản đã tách nền, màu sáng để hợp nền tối.
 
 ## Sửa nội dung
 
@@ -23,7 +23,7 @@ Toàn bộ nội dung nằm trong **`assets/js/data.js`**. Mỗi đoạn chữ c
 | Năng lực | `capabilities` |
 | Dải logo "Nơi tôi đã làm việc" (id trong `brands`) | `clients`; logo trên thẻ dự án: `works[].brands` |
 
-Code: `assets/js/core.js` (dùng chung: ngôn ngữ, giao diện, số chạy), `home.js` (trang chủ), `work.js` (trang chi tiết).
+Code: `assets/js/core.js` (dùng chung: ngôn ngữ, logo, số chạy), `home.js` (trang chủ), `work.js` (trang chi tiết).
 ### Mục Work
 Phân tầng: **nơi làm việc** (`works`) → **nhóm nội dung** (`groups`) → bài viết / ảnh.
 Mỗi nhóm có `type` (editorial, pr, social, newsletter, event) để lọc chung trên đầu mục, và `kind`:

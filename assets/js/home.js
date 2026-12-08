@@ -46,7 +46,7 @@
         <ul class="tgroup__items">${grp.items.map((x) => `
           <li class="tool">
             ${x.icon
-              ? `<span class="tool__icon"><img src="assets/img/tools/${esc(x.icon)}.svg" alt="" loading="lazy"></span>`
+              ? `<span class="tool__icon"><img src="assets/img/tools/${esc(x.icon.includes(".") ? x.icon : `${x.icon}.svg`)}" alt="" loading="lazy"></span>`
               : `<span class="tool__icon tool__icon--badge" aria-hidden="true">${esc(x.badge || x.name[0])}</span>`}
             <span class="tool__name">${esc(x.name)}</span>
           </li>`).join("")}

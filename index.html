@@ -1,13 +1,11 @@
 <!doctype html>
-<html lang="vi" data-theme="dark">
+<html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ha Ngoc Anh (Amelia) - Social Media & Digital Content</title>
   <meta name="description" content="Portfolio of Ha Ngoc Anh (Amelia), Social Media Executive and Digital Content Editor: social, editorial, SEO and branded PR for luxury, beauty and lifestyle brands.">
-  <meta name="theme-color" content="#0b0b0a">
-  <!-- theme before first paint: saved choice, else device setting -->
-  <script>try{var s=localStorage.getItem("theme");document.documentElement.dataset.theme=s||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
+  <meta name="theme-color" content="#14120f">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ha Ngoc Anh (Amelia) - Social Media & Digital Content">
@@ -18,7 +16,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,300..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -33,7 +31,6 @@
       <a href="#contact"><span class="num">04</span><span data-i18n="navContact"></span></a>
     </nav>
     <div class="nav__right">
-      <button class="theme-toggle" type="button" data-theme-toggle data-i18n-aria="themeToggle"><span class="theme-toggle__icon" aria-hidden="true"></span></button>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="vi">VI</button><span>/</span><button type="button" data-lang="en">EN</button>
       </div>
@@ -76,11 +73,7 @@
       </div>
     </section>
 
-    <!-- BRANDS: where she has worked -->
-    <section class="brands wrap" aria-labelledby="brandsLabel">
-      <p class="label brands__label" id="brandsLabel" data-i18n="clientsLabel"></p>
-      <ul class="brand-wall" id="brandWall"></ul>
-    </section>
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="skillsMarquee"></div></div>
 
     <!-- ABOUT -->
     <section class="section glow glow--left" id="about">
@@ -99,6 +92,12 @@
         <h3 class="sub-title" data-i18n-html="toolsTitle"></h3>
         <div class="tools" id="tools"></div>
       </div>
+    </section>
+
+    <!-- BRANDS: where she has worked -->
+    <section class="brands wrap" aria-labelledby="brandsLabel">
+      <p class="label brands__label" id="brandsLabel" data-i18n="clientsLabel"></p>
+      <ul class="brand-wall" id="brandWall"></ul>
     </section>
 
     <!-- EXPERIENCE & WORK -->
@@ -123,9 +122,7 @@
       <div class="caps" id="caps"></div>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="skillsMarquee"></div></div>
-
-<!-- CONTACT -->
+    <!-- CONTACT -->
     <section class="contact glow" id="contact">
       <div class="wrap">
         <p class="label">(<span class="sec-num"></span>) - <span data-i18n="contactLabel"></span></p>

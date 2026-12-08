@@ -1,4 +1,4 @@
-/* Shared by every page: helpers, i18n, theme, nav, reveal, count-up, cursor. */
+/* Shared by every page: helpers, i18n, nav, reveal, count-up, cursor. */
 const Core = (() => {
   "use strict";
 
@@ -39,33 +39,16 @@ const Core = (() => {
       .map((g) => groupItems(g).find((a) => a.f === 1 && a.i)).filter(Boolean).slice(0, 4);
     return `<figure class="${cls} ${cls}--mosaic">${thumbs.map((a) => `<img src="${esc(a.i)}" alt="" loading="lazy">`).join("")}</figure>`;
   }
-  // brand logo tile: wordmark image, square icon + name, or the name set in type when no logo exists
+  // brand logo (background removed, light version for the dark theme); links to the brand's site when known
   function brandHTML(id, cls = "blogo") {
     const b = SITE.brands[id];
     if (!b) return "";
-    const inner = b.logo
-      ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy">${b.tagline ? `<em>${esc(b.tagline)}</em>` : ""}`
-      : b.icon
-        ? `<img class="blogo__icon" src="${esc(b.icon)}" alt="" loading="lazy"><span class="blogo__name">${esc(b.name)}${b.tagline ? `<em>${esc(b.tagline)}</em>` : ""}</span>`
-        : `<span class="blogo__word">${esc(b.name)}</span>`;
     const tag = b.url ? "a" : "span";
-    const vars = [b.bg && `--bb:${b.bg}`, b.scale && `--s:${b.scale}`].filter(Boolean).join(";");
-    return `<${tag} class="${cls}${b.bg ? " blogo--dark" : ""}"${vars ? ` style="${esc(vars)}"` : ""}${b.url ? ` href="${esc(b.url)}" target="_blank" rel="noopener"` : ""} title="${esc(b.name)}">${inner}</${tag}>`;
+    return `<${tag} class="${cls}"${b.scale ? ` style="--s:${b.scale}"` : ""}${b.url ? ` href="${esc(b.url)}" target="_blank" rel="noopener"` : ""} title="${esc(b.name)}">`
+      + `<img src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy"></${tag}>`;
   }
   const metricsHTML = (ms, cls = "metrics") => ms?.length
     ? `<div class="${cls}">${ms.map((m) => `<div class="metric"><b>${counter(m.value)}</b><span>${esc(t(m.label))}</span></div>`).join("")}</div>` : "";
-
-  /* ---------- theme: device default, user override saved ---------- */
-  const media = window.matchMedia("(prefers-color-scheme: light)");
-  const themeNow = () => document.documentElement.dataset.theme;
-  function applyTheme(mode) {
-    document.documentElement.dataset.theme = mode;
-    const meta = $('meta[name="theme-color"]');
-    if (meta) meta.content = mode === "light" ? "#f4f2ee" : "#0b0b0a";
-    $$("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(mode === "light")));
-  }
-  applyTheme(store.get("theme") || (media.matches ? "light" : "dark"));
-  media.addEventListener?.("change", (e) => { if (!store.get("theme")) applyTheme(e.matches ? "light" : "dark"); });
 
   /* ---------- static bindings ---------- */
   function bindStatic() {
@@ -164,11 +147,6 @@ const Core = (() => {
       render();
     }));
 
-    $$("[data-theme-toggle]").forEach((b) => b.addEventListener("click", () => {
-      const next = themeNow() === "light" ? "dark" : "light";
-      store.set("theme", next); applyTheme(next);
-    }));
-    applyTheme(themeNow());
 
     const nav = $("#nav");
     const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 20);
