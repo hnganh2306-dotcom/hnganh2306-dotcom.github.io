@@ -39,6 +39,19 @@ const Core = (() => {
       .map((g) => groupItems(g).find((a) => a.f === 1 && a.i)).filter(Boolean).slice(0, 4);
     return `<figure class="${cls} ${cls}--mosaic">${thumbs.map((a) => `<img src="${esc(a.i)}" alt="" loading="lazy">`).join("")}</figure>`;
   }
+  // brand logo tile: wordmark image, square icon + name, or the name set in type when no logo exists
+  function brandHTML(id, cls = "blogo") {
+    const b = SITE.brands[id];
+    if (!b) return "";
+    const inner = b.logo
+      ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy">${b.tagline ? `<em>${esc(b.tagline)}</em>` : ""}`
+      : b.icon
+        ? `<img class="blogo__icon" src="${esc(b.icon)}" alt="" loading="lazy"><span class="blogo__name">${esc(b.name)}${b.tagline ? `<em>${esc(b.tagline)}</em>` : ""}</span>`
+        : `<span class="blogo__word">${esc(b.name)}</span>`;
+    const tag = b.url ? "a" : "span";
+    const vars = [b.bg && `--bb:${b.bg}`, b.scale && `--s:${b.scale}`].filter(Boolean).join(";");
+    return `<${tag} class="${cls}${b.bg ? " blogo--dark" : ""}"${vars ? ` style="${esc(vars)}"` : ""}${b.url ? ` href="${esc(b.url)}" target="_blank" rel="noopener"` : ""} title="${esc(b.name)}">${inner}</${tag}>`;
+  }
   const metricsHTML = (ms, cls = "metrics") => ms?.length
     ? `<div class="${cls}">${ms.map((m) => `<div class="metric"><b>${counter(m.value)}</b><span>${esc(t(m.label))}</span></div>`).join("")}</div>` : "";
 
@@ -48,7 +61,7 @@ const Core = (() => {
   function applyTheme(mode) {
     document.documentElement.dataset.theme = mode;
     const meta = $('meta[name="theme-color"]');
-    if (meta) meta.content = mode === "light" ? "#f5f1ea" : "#0b0b0a";
+    if (meta) meta.content = mode === "light" ? "#f4f2ee" : "#0b0b0a";
     $$("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-pressed", String(mode === "light")));
   }
   applyTheme(store.get("theme") || (media.matches ? "light" : "dark"));
@@ -79,46 +92,62 @@ const Core = (() => {
     document.documentElement.lang = lang;
   }
 
-  /* ---------- reveal on scroll ---------- */
+  /* ---------- reveal on scroll (once) ---------- */
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const io = "IntersectionObserver" in window
+  const hasIO = "IntersectionObserver" in window;
+  const io = hasIO
     ? new IntersectionObserver((entries) => entries.forEach((e) => {
         if (!e.isIntersecting) return;
         e.target.classList.add("is-in");
-        if (e.target.dataset.count != null && !e.target.classList.contains("is-counted")) countUp(e.target);
         io.unobserve(e.target);
       }), { rootMargin: "0px 0px -8% 0px" })
     : null;
+  // numbers replay every time they scroll back into view, and reset once fully out of view
+  const countIO = hasIO
+    ? new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) countUp(e.target); else resetCount(e.target);
+      }), { threshold: 0 })
+    : null;
   function observe() {
-    $$(".reveal:not(.is-in), [data-count]:not(.is-counted)").forEach((el) => {
-      if (!io) { el.classList.add("is-in"); if (el.dataset.count != null) countUp(el); }
-      else io.observe(el);
-    });
+    $$(".reveal:not(.is-in)").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
+    countIO?.disconnect(); // drop nodes replaced by a re-render
+    $$("[data-count]").forEach((el) => (countIO ? countIO.observe(el) : (el.textContent = el.dataset.count)));
   }
 
   /* ---------- count-up: "18.4M+", "3,002", "+21.1%", "12.8K" ---------- */
-  function countUp(el) {
-    el.classList.add("is-counted");
-    const final = el.dataset.count;
+  const parseCount = (final) => {
     const m = final.match(/^([^\d]*)([\d.,]+)(.*)$/);
-    if (!m || reduced) { el.textContent = final; return; }
+    if (!m) return null;
     const [, pre, num, post] = m;
-    const sep = num.includes(",") && !num.includes(".") ? "," : "";
-    const target = parseFloat(num.replace(/,/g, ""));
-    const decimals = (num.split(".")[1] || "").length;
-    const dur = 1600, start = performance.now();
-    const ease = (x) => 1 - Math.pow(2, -10 * x);
-    const show = (v) => {
-      let s = v.toFixed(decimals);
-      if (sep) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
-      el.textContent = pre + s + post;
+    return {
+      pre, post,
+      sep: num.includes(",") && !num.includes(".") ? "," : "",
+      target: parseFloat(num.replace(/,/g, "")),
+      decimals: (num.split(".")[1] || "").length,
     };
+  };
+  const showCount = (el, c, v) => {
+    let s = v.toFixed(c.decimals);
+    if (c.sep) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, c.sep);
+    el.textContent = c.pre + s + c.post;
+  };
+  function resetCount(el) {
+    cancelAnimationFrame(el._raf);
+    const c = parseCount(el.dataset.count);
+    if (c && !reduced) showCount(el, c, 0);
+  }
+  function countUp(el) {
+    cancelAnimationFrame(el._raf);
+    const final = el.dataset.count, c = parseCount(final);
+    if (!c || reduced) { el.textContent = final; return; }
+    const dur = 1800, start = performance.now();
+    const ease = (x) => 1 - Math.pow(1 - x, 4);
     const step = (now) => {
       const p = Math.min(1, (now - start) / dur);
-      show(target * ease(p));
-      if (p < 1) requestAnimationFrame(step); else el.textContent = final;
+      showCount(el, c, c.target * ease(p));
+      if (p < 1) el._raf = requestAnimationFrame(step); else el.textContent = final;
     };
-    requestAnimationFrame(step);
+    el._raf = requestAnimationFrame(step);
   }
   const counter = (value) => `<span data-count="${esc(value)}">${esc(value)}</span>`;
 
@@ -132,7 +161,7 @@ const Core = (() => {
       if (b.dataset.lang === lang) return;
       lang = b.dataset.lang; store.set("lang", lang);
       // numbers already counted stay at their final value after a re-render
-      render(); $$("[data-count]").forEach((el) => { el.classList.add("is-counted"); el.textContent = el.dataset.count; });
+      render();
     }));
 
     $$("[data-theme-toggle]").forEach((b) => b.addEventListener("click", () => {
@@ -169,6 +198,6 @@ const Core = (() => {
 
   return {
     $, $$, esc, pad2, fmt, t, ui, store, typeLabel, groupItems, groupHasContent, countOf, workUrl, visualHTML, metricsHTML,
-    counter, observe, init, get lang() { return lang; }, rerender: () => render(),
+    brandHTML, counter, observe, init, get lang() { return lang; }, rerender: () => render(),
   };
 })();

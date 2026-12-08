@@ -1,7 +1,7 @@
 /* Detail page. work.html?w=<work id>[&g=<group id>]  or  work.html?type=<content type>[&g=<group id>] */
 (() => {
   "use strict";
-  const { $, $$, esc, pad2, fmt, t, ui, typeLabel, groupItems, groupHasContent, countOf, workUrl, visualHTML, metricsHTML } = Core;
+  const { $, $$, esc, pad2, fmt, t, ui, typeLabel, groupItems, groupHasContent, countOf, workUrl, visualHTML, metricsHTML, brandHTML } = Core;
 
   const PAGE = 12;
   const params = new URLSearchParams(location.search);
@@ -24,8 +24,8 @@
       const ws = new Set(tabs.map((x) => x.w.id));
       $("#pageHead").innerHTML = `
         <div class="phead__text">
-          <a class="mono back" href="index.html#work">← ${esc(ui("allWork"))}</a>
-          <p class="mono phead__kicker">${esc(ui("browseByType"))}</p>
+          <a class="label back" href="index.html#work">← ${esc(ui("allWork"))}</a>
+          <p class="label phead__kicker">${esc(ui("browseByType"))}</p>
           <h1 class="phead__name">${esc(typeLabel(typeId))}</h1>
           <p class="phead__summary">${esc(fmt(ui("typeIntro"), { c: ws.size, n: countOf(tabs.map((x) => x.g)) }))}</p>
           <div class="phead__types">${SITE.contentTypes.map((c) =>
@@ -37,10 +37,11 @@
     const w = work;
     $("#pageHead").innerHTML = `
       <div class="phead__text">
-        <a class="mono back" href="index.html#work">← ${esc(ui("allWork"))}</a>
-        <p class="mono phead__kicker">(${pad2(SITE.works.indexOf(w) + 1)}) · ${esc(t(w.period))}</p>
+        <a class="label back" href="index.html#work">← ${esc(ui("allWork"))}</a>
+        <p class="label phead__kicker">(${pad2(SITE.works.indexOf(w) + 1)}) · ${esc(t(w.period))}</p>
+        <div class="phead__brands">${(w.brands || []).map((id) => brandHTML(id)).join("")}</div>
         <h1 class="phead__name">${esc(w.name)}</h1>
-        <p class="mono phead__org">${esc(w.org)}</p>
+        <p class="phead__org">${esc(t(w.org))}</p>
         <p class="phead__summary">${esc(t(w.summary))}</p>
         ${metricsHTML(w.metrics, "metrics phead__metrics")}
         ${w.link ? `<div class="links">${extLink(w.link, ui("visitSite"))}</div>` : ""}
@@ -63,7 +64,7 @@
       const n = g.kind === "social" ? "" : groupItems(g).length;
       return `
       <button class="tab" type="button" role="tab" id="tab-${g.id}" aria-controls="panel" aria-selected="${i === active}" data-tab="${i}">
-        <span class="tab__type mono">${esc(typeId ? w.name : typeLabel(g.type))}</span>
+        <span class="tab__type label">${esc(typeId ? w.name : typeLabel(g.type))}</span>
         <span class="tab__title">${esc(t(g.title))}${n ? `<sup>${n}</sup>` : ""}</span>
       </button>`;
     }).join("");
@@ -87,22 +88,22 @@
         <li class="feat__item reveal">
           <a href="${esc(a.u)}" target="_blank" rel="noopener">
             <span class="feat__media">${a.i ? `<img src="${esc(a.i)}" alt="" loading="lazy">` : ""}</span>
-            <span class="feat__meta mono"><span>${esc(a.s)}</span><span>${fmtDate(a.d)}</span></span>
+            <span class="feat__meta label"><span>${esc(a.s)}</span><span>${fmtDate(a.d)}</span></span>
             <span class="feat__title">${esc(a.t)}</span>
-            <span class="feat__cta mono">${esc(ui("readArticle"))} <span class="feat__arrow" aria-hidden="true">↗</span></span>
+            <span class="feat__cta label">${esc(ui("readArticle"))} <span class="feat__arrow" aria-hidden="true">↗</span></span>
           </a>
         </li>`).join("")}
       </ul>` : ""}
       ${list.length ? `
       <ol class="rows" id="rows">${list.map((a) => `
         <li><a href="${esc(a.u)}" target="_blank" rel="noopener">
-          <span class="rows__date mono">${fmtDate(a.d)}</span>
-          <span class="rows__sec mono">${esc(a.s)}</span>
+          <span class="rows__date label">${fmtDate(a.d)}</span>
+          <span class="rows__sec label">${esc(a.s)}</span>
           <span class="rows__title">${esc(a.t)}</span>
-          <span class="rows__go mono">${esc(ui("readArticle"))} ↗</span>
+          <span class="rows__go label">${esc(ui("readArticle"))} ↗</span>
         </a></li>`).join("")}
       </ol>` : q ? `<p class="empty">${esc(ui("noResults"))}</p>` : ""}
-      ${pool.length > list.length ? `<button class="more mono" type="button" data-more>${esc(fmt(ui("showMore"), { n: Math.min(PAGE, pool.length - list.length) }))} <span aria-hidden="true">↓</span></button>` : ""}`;
+      ${pool.length > list.length ? `<button class="more label" type="button" data-more>${esc(fmt(ui("showMore"), { n: Math.min(PAGE, pool.length - list.length) }))} <span aria-hidden="true">↓</span></button>` : ""}`;
   }
 
   function postsBody(w, g) {
@@ -110,7 +111,7 @@
       <ul class="posts${g.images.length < 5 ? " posts--wide" : ""}">${g.images.map((im, k) => `
         <li class="reveal"><button type="button" class="posts__item" data-post="${k}" aria-label="${esc(im.caption)}">
           <img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy">
-          <span class="posts__cap mono">${esc(im.caption)}</span>
+          <span class="posts__cap label">${esc(im.caption)}</span>
         </button></li>`).join("")}
       </ul>
       ${g.link ? `<div class="links">${extLink(g.link, ui("visitLink"))}</div>` : ""}`;
@@ -124,13 +125,13 @@
       <div class="channels">${g.channels.map((c) => `
         <div class="channel reveal">
           <p class="channel__brand">${esc(c.brand)}</p>
-          <p class="channel__note mono">${esc(t(c.note))}</p>
+          <p class="channel__note label">${esc(t(c.note))}</p>
           ${metricsHTML(c.metrics, "metrics channel__metrics")}
           <div class="links">${c.links.map((l) => extLink(l.url, l.label)).join("")}</div>
         </div>`).join("")}
       </div>
       <div class="growth${g.growth?.length ? "" : " is-empty"}">
-        <p class="mono growth__title">${esc(ui("growthTitle"))}</p>
+        <p class="label growth__title">${esc(ui("growthTitle"))}</p>
         ${growth}
       </div>`;
   }
@@ -143,11 +144,11 @@
     $("#panel").innerHTML = `
       <header class="panel__head">
         <div>
-          <p class="mono panel__kicker"><span class="tag">${esc(typeLabel(g.type))}</span>${typeId ? `<a href="${workUrl(w.id, g.id)}">${esc(w.name)} ↗</a>` : ""}</p>
+          <p class="label panel__kicker"><span class="tag">${esc(typeLabel(g.type))}</span>${typeId ? `<a href="${workUrl(w.id, g.id)}">${esc(w.name)} ↗</a>` : ""}</p>
           <h2 class="panel__title">${esc(t(g.title))}${g.sub ? ` <em>${esc(t(g.sub))}</em>` : ""}</h2>
           ${g.desc ? `<p class="panel__desc">${esc(t(g.desc))}</p>` : ""}
         </div>
-        ${unit ? `<span class="mono panel__count">${items.length} ${esc(unit)}</span>` : ""}
+        ${unit ? `<span class="label panel__count">${items.length} ${esc(unit)}</span>` : ""}
       </header>
       <div class="panel__body">${g.kind === "articles" ? articlesBody(g) : g.kind === "posts" ? postsBody(w, g) : socialBody(g)}</div>`;
   }
@@ -158,9 +159,9 @@
     const i = SITE.works.indexOf(work), n = SITE.works.length;
     const card = (w, label, cls) => `
       <a class="pager__item ${cls}" href="${workUrl(w.id)}">
-        <span class="mono">${esc(label)}</span>
+        <span class="label">${esc(label)}</span>
         <span class="pager__name">${esc(w.name)}</span>
-        <span class="mono pager__period">${esc(t(w.period))}</span>
+        <span class="label pager__period">${esc(t(w.period))}</span>
       </a>`;
     $("#pager").innerHTML = card(SITE.works[(i - 1 + n) % n], `← ${ui("prevWork")}`, "pager__item--prev")
       + card(SITE.works[(i + 1) % n], `${ui("nextWork")} →`, "pager__item--next");
@@ -220,9 +221,9 @@
     $("#lbThumbs").innerHTML = g.images.length > 1
       ? g.images.map((im, k) => `<button type="button" data-thumb="${k}" aria-label="${k + 1}"><img src="${esc(im.src)}" alt=""></button>`).join("") : "";
     $("#lbInfo").innerHTML = `
-      <p class="mono lb-brand">${esc(w.name)} · ${esc(t(w.period))}</p>
+      <p class="label lb-brand">${esc(w.name)} · ${esc(t(w.period))}</p>
       <h2 class="lb-title" id="lbTitle">${esc(t(g.title))}</h2>
-      <p class="mono lb-caption" id="lbCaption"></p>
+      <p class="label lb-caption" id="lbCaption"></p>
       ${g.desc ? `<p class="lb-desc">${esc(t(g.desc))}</p>` : ""}
       ${g.link ? `<a class="btn btn--accent lb-link" href="${esc(g.link)}" target="_blank" rel="noopener">${esc(ui("visitLink"))} <span aria-hidden="true">↗</span></a>` : ""}`;
     show(index);

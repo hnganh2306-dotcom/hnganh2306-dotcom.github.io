@@ -33,15 +33,16 @@ const SITE = {
     },
   },
 
-  // Ô số liệu nổi bật: số chạy tăng khi cuộn tới, bấm vào mở trang chi tiết.
-  highlights: [
-    { value: "18.4M+", label: { vi: "Lượt xem social WOWEEKEND & WJE", en: "Social views, WOWEEKEND & WJE" }, href: "work.html?w=wje&g=wje-social", size: "lg" },
-    { value: "29K+", label: { vi: "Follower mới trên 2 kênh", en: "New followers across 2 channels" }, href: "work.html?w=wje&g=wje-social" },
-    { value: "290+", label: { vi: "Bài viết đã xuất bản", en: "Articles published" }, href: "work.html?type=editorial" },
-    { value: "20", label: { vi: "Bài PR & project thương hiệu", en: "Branded PR & project stories" }, href: "work.html?type=pr", size: "lg" },
-    { value: "12.8K", label: { vi: "Lượt xem tự nhiên, newsletter B2B", en: "Organic views, B2B newsletter" }, href: "work.html?w=ebasia" },
-    { value: "6", label: { vi: "Thương hiệu, 5 ngành hàng", en: "Brands across 5 industries" }, href: "work.html?w=demad" },
-  ],
+  /* Logo các nơi đã làm (assets/img/brands). logo = file logo chữ, icon = biểu tượng vuông,
+     bg = màu nền ô logo (mặc định nền giấy), scale = phóng to logo nhỏ, không có logo thì hiện tên bằng chữ. */
+  brands: {
+    wow: { name: "WOWEEKEND", logo: "assets/img/brands/wowweekend.svg", url: "https://wowweekend.vn/" },
+    wje: { name: "WJE Magazine", logo: "assets/img/brands/wje.svg", tagline: "The Jewelry Edition", url: "https://jewelry.wowweekend.vn/" },
+    sr: { name: "Style Republik", logo: "assets/img/brands/stylerepublik.svg", scale: 1.9, url: "https://stylerepublik.vn/" },
+    srs: { name: "SR Fashion Business School", icon: "assets/img/brands/sr-icon.svg", tagline: "by Style Republik" },
+    eb: { name: "EBAsia", logo: "assets/img/brands/ebasia.png", bg: "#47445f", scale: 1.5 },
+    demad: { name: "DEMAD Agency" },
+  },
 
   about: {
     bio: {
@@ -89,13 +90,13 @@ const SITE = {
     },
   ],
 
-  // Công cụ có logo. icon = file trong assets/img/tools/<icon>.svg (null = huy hiệu chữ), color = màu thương hiệu khi rê chuột.
+  // Công cụ có logo màu: icon = file assets/img/tools/<icon>.svg (null = huy hiệu chữ).
   tools: [
     {
       label: { vi: "Thiết kế & video", en: "Design & video" },
       items: [
         { name: "Canva", icon: "canva", color: "#00C4CC" },
-        { name: "Photoshop", icon: "adobephotoshop", color: "#31A8FF" },
+        { name: "Photoshop", icon: "photoshop", color: "#31A8FF" },
         { name: "CapCut", icon: null, badge: "Cc", color: "#25F4EE" },
       ],
     },
@@ -103,16 +104,16 @@ const SITE = {
       label: { vi: "AI", en: "AI" },
       items: [
         { name: "ChatGPT", icon: "openai", color: "#10A37F" },
-        { name: "Gemini", icon: "googlegemini", color: "#8E75B2" },
+        { name: "Gemini", icon: "gemini", color: "#8E75B2" },
       ],
     },
     {
       label: { vi: "Website & làm việc", en: "Web & workspace" },
       items: [
         { name: "WordPress", icon: "wordpress", color: "#21759B" },
-        { name: "Google Docs", icon: "googledocs", color: "#4285F4" },
-        { name: "Google Sheets", icon: "googlesheets", color: "#34A853" },
-        { name: "Google Drive", icon: "googledrive", color: "#4285F4" },
+        { name: "Google Docs", icon: "docs", color: "#4285F4" },
+        { name: "Google Sheets", icon: "sheets", color: "#34A853" },
+        { name: "Google Drive", icon: "drive", color: "#4285F4" },
       ],
     },
     {
@@ -151,6 +152,7 @@ const SITE = {
       id: "wje",
       name: "WOWEEKEND · WJE Magazine",
       org: "Hoang Gia Phan",
+      brands: ["wow", "wje"],
       period: { vi: "10/2025 - Nay", en: "Oct 2025 - Present" },
       visual: "mosaic", // lưới 4 ảnh từ các bài nổi bật
       summary: {
@@ -253,7 +255,8 @@ const SITE = {
     {
       id: "sr",
       name: "Style Republik",
-      org: "STYRE GROUP · SR Fashion Business School",
+      org: { vi: "Tạp chí Style Republik & SR Fashion Business School (trực thuộc Style Republik)", en: "Style Republik magazine & SR Fashion Business School (part of Style Republik)" },
+      brands: ["sr", "srs"],
       period: { vi: "04/2025 - 11/2025", en: "Apr 2025 - Nov 2025" },
       visual: "assets/img/work/sr/digital-cover.jpg",
       link: "https://stylerepublik.vn/",
@@ -334,9 +337,9 @@ const SITE = {
       id: "ebasia",
       name: "EBAsia",
       org: "Tenzing Pacific Services",
+      brands: ["eb"],
       period: { vi: "12/2024 - 03/2025", en: "Dec 2024 - Mar 2025" },
       visual: "assets/img/work/ebasia/cover.jpg",
-      link: "https://www.eb-asia.com/",
       summary: {
         vi: "Newsletter phúc lợi nhân viên hằng tuần và nội dung social cho HR và chủ doanh nghiệp; quản lý website WordPress.",
         en: "A weekly employee-benefits newsletter and social content for HR and business owners; WordPress website management.",
@@ -369,7 +372,6 @@ const SITE = {
           id: "eb-web", type: "editorial", kind: "posts",
           title: { vi: "Website", en: "Website" }, sub: { vi: "Country Guides", en: "Country Guides" },
           desc: { vi: "Quản lý trang WordPress, gồm bộ hướng dẫn phúc lợi nhân viên cho 9 quốc gia châu Á.", en: "WordPress pages, including employee-benefits guides for 9 Asian countries." },
-          link: "https://www.eb-asia.com/",
           images: [{ src: "assets/img/work/ebasia/country-guides.jpg", caption: "Employee Benefits Country Guides" }],
         },
       ],
@@ -378,6 +380,7 @@ const SITE = {
       id: "demad",
       name: "DEMAD Agency",
       org: "Freelance",
+      brands: ["demad"],
       period: { vi: "01/2024 - 03/2024", en: "Jan 2024 - Mar 2024" },
       visual: "assets/img/work/demad/cover.jpg",
       summary: {
@@ -454,7 +457,8 @@ const SITE = {
     },
   ],
 
-  clients: ["WOWEEKEND", "WJE Magazine", "Style Republik", "SR Fashion Business School", "EBAsia", "DEMAD Agency"],
+  // Logo hiện ở dải "Đã đồng hành" (id trong brands)
+  clients: ["wow", "wje", "sr", "srs", "eb", "demad"],
 
   // Chữ cố định trên giao diện
   ui: {
@@ -473,8 +477,6 @@ const SITE = {
     email: { vi: "Email", en: "Email" },
     phone: { vi: "Điện thoại", en: "Phone" },
     basedIn: { vi: "Địa điểm", en: "Based in" },
-    highlightsLabel: { vi: "Con số nổi bật", en: "Highlights" },
-    highlightsTitle: { vi: "Kết quả <em>đo được</em>", en: "Results <em>in numbers</em>" },
     aboutLabel: { vi: "Giới thiệu", en: "About" },
     aboutTitle: { vi: "Về <em>tôi</em>", en: "About <em>me</em>" },
     toolsTitle: { vi: "Công cụ <em>tôi dùng</em>", en: "Tools <em>I use</em>" },
@@ -499,7 +501,7 @@ const SITE = {
     nextWork: { vi: "Tiếp theo", en: "Next" },
     capLabel: { vi: "Năng lực", en: "Capabilities" },
     capTitle: { vi: "Tôi có thể <em>giúp gì</em>", en: "How I can <em>help</em>" },
-    clientsLabel: { vi: "Thương hiệu & tạp chí đã đồng hành", en: "Brands & magazines I've worked with" },
+    clientsLabel: { vi: "Nơi tôi đã làm việc", en: "Where I have worked" },
     contactLabel: { vi: "Liên hệ", en: "Contact" },
     contactTitle: { vi: "Cùng kể một câu chuyện <em>đáng để chia sẻ</em>.", en: "Let's tell a story <em>worth sharing</em>." },
     footerNote: { vi: "Thiết kế & xây dựng với sự tỉ mỉ", en: "Designed & built with care" },

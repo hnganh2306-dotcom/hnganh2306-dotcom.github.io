@@ -18,11 +18,11 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,300..500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <a class="skip" href="#highlights-section" data-i18n="skip">Bỏ qua tới nội dung</a>
+  <a class="skip" href="#about" data-i18n="skip">Bỏ qua tới nội dung</a>
 
   <header class="nav" id="nav">
     <a href="#top" class="nav__logo" aria-label="Home"><span data-bind="nameShort"></span><sup>©</sup></a>
@@ -54,7 +54,7 @@
     <section class="hero glow">
       <div class="wrap hero__inner">
         <div class="hero__text">
-          <p class="hero__meta mono">
+          <p class="hero__meta label">
             <span>Portfolio ©<span data-bind="year"></span></span>
             <span class="status"><i></i><span data-bind="availability"></span></span>
           </p>
@@ -62,7 +62,6 @@
             <span class="hero__name-main" data-bind="displayName"></span>
             <span class="hero__name-nick">(<span data-bind="nickname"></span>)</span>
           </h1>
-          <p class="hero__role" data-bind="role"></p>
           <p class="hero__headline display" data-bind-html="headline"></p>
           <p class="hero__intro" data-bind="intro"></p>
           <div class="hero__ctas">
@@ -77,24 +76,17 @@
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="skillsMarquee"></div></div>
-
-    <!-- HIGHLIGHTS: animated numbers, each opens a detail page -->
-    <section class="section section--tight wrap" id="highlights-section">
-      <header class="section__head section__head--row">
-        <div>
-          <p class="mono label">(<span class="sec-num"></span>) - <span data-i18n="highlightsLabel"></span></p>
-          <h2 class="section__title section__title--sm" data-i18n-html="highlightsTitle"></h2>
-        </div>
-      </header>
-      <div class="bento" id="highlights"></div>
+    <!-- BRANDS: where she has worked -->
+    <section class="brands wrap" aria-labelledby="brandsLabel">
+      <p class="label brands__label" id="brandsLabel" data-i18n="clientsLabel"></p>
+      <ul class="brand-wall" id="brandWall"></ul>
     </section>
 
     <!-- ABOUT -->
     <section class="section glow glow--left" id="about">
       <div class="wrap">
         <header class="section__head">
-          <p class="mono label">(<span class="sec-num"></span>) - <span data-i18n="aboutLabel"></span></p>
+          <p class="label">(<span class="sec-num"></span>) - <span data-i18n="aboutLabel"></span></p>
           <h2 class="section__title" data-i18n-html="aboutTitle"></h2>
         </header>
         <div class="about">
@@ -112,12 +104,12 @@
     <!-- EXPERIENCE & WORK -->
     <section class="section wrap" id="work">
       <header class="section__head">
-        <p class="mono label">(<span class="sec-num"></span>) - <span data-i18n="workLabel"></span></p>
+        <p class="label">(<span class="sec-num"></span>) - <span data-i18n="workLabel"></span></p>
         <h2 class="section__title" data-i18n-html="workTitle"></h2>
       </header>
       <div class="works" id="works"></div>
       <div class="type-links">
-        <p class="mono label" data-i18n="browseByType"></p>
+        <p class="label" data-i18n="browseByType"></p>
         <div class="type-links__chips" id="typeLinks"></div>
       </div>
     </section>
@@ -125,22 +117,18 @@
     <!-- CAPABILITIES -->
     <section class="section wrap" id="capabilities">
       <header class="section__head">
-        <p class="mono label">(<span class="sec-num"></span>) - <span data-i18n="capLabel"></span></p>
+        <p class="label">(<span class="sec-num"></span>) - <span data-i18n="capLabel"></span></p>
         <h2 class="section__title" data-i18n-html="capTitle"></h2>
       </header>
       <div class="caps" id="caps"></div>
     </section>
 
-    <!-- CLIENTS -->
-    <section class="clients" aria-label="Clients">
-      <p class="mono label wrap" data-i18n="clientsLabel"></p>
-      <div class="marquee marquee--big" aria-hidden="true"><div class="marquee__track" id="clientsMarquee"></div></div>
-    </section>
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="skillsMarquee"></div></div>
 
-    <!-- CONTACT -->
+<!-- CONTACT -->
     <section class="contact glow" id="contact">
       <div class="wrap">
-        <p class="mono label">(<span class="sec-num"></span>) - <span data-i18n="contactLabel"></span></p>
+        <p class="label">(<span class="sec-num"></span>) - <span data-i18n="contactLabel"></span></p>
         <h2 class="contact__title" data-i18n-html="contactTitle"></h2>
         <a class="contact__email" data-bind-href="mailto" data-bind="email"></a>
         <a class="contact__phone" data-bind-href="tel" data-bind="phone"></a>
@@ -149,7 +137,7 @@
     </section>
   </main>
 
-  <footer class="footer wrap mono">
+  <footer class="footer wrap label">
     <span>© <span data-bind="year"></span> <span data-bind="name"></span></span>
     <span data-i18n="footerNote"></span>
     <a href="#top" data-i18n="backTop"></a>

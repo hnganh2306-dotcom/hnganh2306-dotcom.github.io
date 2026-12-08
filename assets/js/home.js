@@ -1,7 +1,7 @@
-/* Home page: hero contacts, highlights, about, tools, experience & work cards, capabilities. */
+/* Home page: hero contacts, about, tools, experience & work cards, capabilities, brand wall. */
 (() => {
   "use strict";
-  const { $, $$, esc, pad2, t, ui, typeLabel, groupItems, groupHasContent, countOf, workUrl, visualHTML, metricsHTML } = Core;
+  const { $, $$, esc, pad2, t, ui, groupItems, groupHasContent, countOf, workUrl, visualHTML, metricsHTML, brandHTML } = Core;
 
   const marquee = (items) => { const once = items.map((s) => `<span>${esc(s)}</span>`).join(""); return once + once; };
 
@@ -10,29 +10,25 @@
     const tel = (p.phone || "").replace(/[^\d+]/g, "");
     $("#contactCards").innerHTML = `
       <div class="ccard">
-        <span class="ccard__label mono">${esc(ui("email"))}</span>
+        <span class="ccard__label label">${esc(ui("email"))}</span>
         <a class="ccard__value" href="mailto:${esc(p.email)}">${esc(p.email)}</a>
-        <button class="ccard__act mono" type="button" data-copy="${esc(p.email)}">${esc(ui("copy"))}</button>
+        <button class="ccard__act" type="button" data-copy="${esc(p.email)}">${esc(ui("copy"))}</button>
       </div>
       ${p.phone ? `
       <div class="ccard">
-        <span class="ccard__label mono">${esc(ui("phone"))}</span>
+        <span class="ccard__label label">${esc(ui("phone"))}</span>
         <a class="ccard__value" href="tel:${esc(tel)}">${esc(p.phone)}</a>
-        <a class="ccard__act mono" href="tel:${esc(tel)}">${esc(ui("call"))}</a>
+        <a class="ccard__act" href="tel:${esc(tel)}">${esc(ui("call"))}</a>
       </div>` : ""}
       <div class="ccard">
-        <span class="ccard__label mono">${esc(ui("basedIn"))}</span>
+        <span class="ccard__label label">${esc(ui("basedIn"))}</span>
         <span class="ccard__value">${esc(t(p.location))}</span>
       </div>`;
   }
 
-  function renderHighlights() {
-    $("#highlights").innerHTML = SITE.highlights.map((h, i) => `
-      <a class="hl hl--${h.size || "md"} reveal" href="${esc(h.href)}" style="--d:${i * 60}ms">
-        <span class="hl__value"><span data-count="${esc(h.value)}">${esc(h.value)}</span></span>
-        <span class="hl__label">${esc(t(h.label))}</span>
-        <span class="hl__go" aria-hidden="true">↗</span>
-      </a>`).join("");
+  function renderBrands() {
+    $("#brandWall").innerHTML = SITE.clients.map((id, i) =>
+      `<li class="reveal" style="transition-delay:${i * 60}ms">${brandHTML(id)}</li>`).join("");
   }
 
   function renderDetails() {
@@ -40,19 +36,18 @@
       ? `<ul class="detail__list">${c.items.map((e) => `<li><b>${esc(t(e.title))}</b><span>${esc(t(e.meta))}</span></li>`).join("")}</ul>`
       : `<ul class="detail__bullets">${c.items.map((s) => `<li>${esc(t(s))}</li>`).join("")}</ul>`;
     $("#details").innerHTML = SITE.details.map((c) => `
-      <div class="detail reveal"><h4>${esc(t(c.title))}</h4>${body(c)}</div>`).join("");
+      <div class="detail card reveal"><h4 class="label">${esc(t(c.title))}</h4>${body(c)}</div>`).join("");
   }
 
   function renderTools() {
     $("#tools").innerHTML = SITE.tools.map((grp) => `
-      <div class="tgroup reveal">
-        <p class="mono tgroup__label">${esc(t(grp.label))}</p>
+      <div class="tgroup card reveal">
+        <p class="label tgroup__label">${esc(t(grp.label))}</p>
         <ul class="tgroup__items">${grp.items.map((x) => `
-          <li class="tool" style="${x.color ? `--brand:${x.color}` : ""}">
+          <li class="tool">
             ${x.icon
-              // mask set inline so the url resolves against the page, not the stylesheet
-              ? `<span class="tool__icon" aria-hidden="true"><i style="-webkit-mask-image:url(assets/img/tools/${x.icon}.svg);mask-image:url(assets/img/tools/${x.icon}.svg)"></i></span>`
-              : `<span class="tool__badge" aria-hidden="true">${esc(x.badge || x.name[0])}</span>`}
+              ? `<span class="tool__icon"><img src="assets/img/tools/${esc(x.icon)}.svg" alt="" loading="lazy"></span>`
+              : `<span class="tool__icon tool__icon--badge" aria-hidden="true">${esc(x.badge || x.name[0])}</span>`}
             <span class="tool__name">${esc(x.name)}</span>
           </li>`).join("")}
         </ul>
@@ -64,17 +59,18 @@
       const gs = w.groups.filter(groupHasContent);
       const points = w.roles.map((r) => r.points[0]).slice(0, 3);
       return `
-      <article class="wcard reveal">
+      <article class="wcard card reveal">
         <a class="wcard__visual" href="${workUrl(w.id)}" tabindex="-1" aria-hidden="true">${visualHTML(w)}</a>
         <div class="wcard__body">
-          <p class="mono wcard__kicker"><span>(${pad2(i + 1)})</span><span>${esc(t(w.period))}</span></p>
+          <p class="label wcard__kicker"><span>(${pad2(i + 1)})</span><span>${esc(t(w.period))}</span></p>
+          <div class="wcard__brands">${(w.brands || []).map((id) => brandHTML(id, "blogo blogo--sm")).join("")}</div>
           <h3 class="wcard__name"><a href="${workUrl(w.id)}">${esc(w.name)}</a></h3>
-          <p class="mono wcard__org">${esc(w.org)}</p>
+          <p class="wcard__org">${esc(t(w.org))}</p>
           <ul class="roles">${w.roles.map((r) => `<li>${esc(r.title)}</li>`).join("")}</ul>
           <ul class="wcard__points">${points.map((p) => `<li>${esc(t(p))}</li>`).join("")}</ul>
           ${metricsHTML(w.metrics, "metrics wcard__metrics")}
           <div class="wcard__groups">
-            <span class="mono wcard__groups-label">${esc(ui("groupsLabel"))}</span>
+            <span class="label wcard__groups-label">${esc(ui("groupsLabel"))}</span>
             ${gs.map((g) => `<a class="gchip" href="${workUrl(w.id, g.id)}">${esc(t(g.title))}${g.kind === "social" ? "" : `<sup>${groupItems(g).length}</sup>`}</a>`).join("")}
           </div>
           <a class="btn btn--accent wcard__cta" href="${workUrl(w.id)}">${esc(ui("viewDetail"))} <span aria-hidden="true">→</span></a>
@@ -92,8 +88,8 @@
 
   function renderCaps() {
     $("#caps").innerHTML = SITE.capabilities.map((c, i) => `
-      <div class="cap reveal">
-        <span class="cap__num mono">(${pad2(i + 1)})</span>
+      <div class="cap card reveal">
+        <span class="cap__num label">(${pad2(i + 1)})</span>
         <h3 class="cap__title">${esc(t(c.title))}</h3>
         <p class="cap__desc">${esc(t(c.desc))}</p>
         <ul class="cap__tools">${c.tools.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
@@ -113,9 +109,8 @@
 
   Core.init(() => {
     $("#skillsMarquee").innerHTML = marquee(SITE.skills);
-    $("#clientsMarquee").innerHTML = marquee(SITE.clients);
     renderContacts();
-    renderHighlights();
+    renderBrands();
     renderDetails();
     renderTools();
     renderWork();

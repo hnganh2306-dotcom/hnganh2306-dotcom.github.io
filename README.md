@@ -15,13 +15,13 @@ Toàn bộ nội dung nằm trong **`assets/js/data.js`**. Mỗi đoạn chữ c
 |---|---|
 | Tên, email, SĐT, ảnh chân dung, CV, mạng xã hội | `profile` |
 | Tiêu đề & giới thiệu ở hero | `hero` (dùng `<em>` để tô màu nhấn) |
-| Ô con số nổi bật (số chạy, bấm mở trang chi tiết) | `highlights` (`size: "lg"` = ô rộng) |
+| Logo nơi đã làm việc (file trong `assets/img/brands/`) | `brands` (`scale` phóng to logo nhỏ, `bg` màu nền ô) |
 | Đoạn giới thiệu, học vấn, kỹ năng | `about`, `details` |
-| Logo công cụ (file trong `assets/img/tools/`) | `tools` |
+| Logo màu của công cụ (file trong `assets/img/tools/`) | `tools` |
 | Nơi làm việc: vai trò, số liệu, nhóm nội dung | `works`, `contentTypes` |
 | Danh sách bài viết (tạo từ Google Sheets) | `assets/js/articles.js` |
 | Năng lực | `capabilities` |
-| Thương hiệu | `clients` |
+| Dải logo "Nơi tôi đã làm việc" (id trong `brands`) | `clients`; logo trên thẻ dự án: `works[].brands` |
 
 Code: `assets/js/core.js` (dùng chung: ngôn ngữ, giao diện, số chạy), `home.js` (trang chủ), `work.js` (trang chi tiết).
 ### Mục Work
