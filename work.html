@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work - Ha Ngoc Anh (Amelia)</title>
+  <meta name="description" content="Work samples by Ha Ngoc Anh (Amelia): social, editorial, SEO and branded PR content.">
+  <meta name="theme-color" content="#0b0b0a">
+  <script>try{var s=localStorage.getItem("theme");document.documentElement.dataset.theme=s||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
+  <meta property="og:image" content="assets/img/og.png">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,300..500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-work">
+  <a class="skip" href="#panel" data-i18n="skip">Bỏ qua tới nội dung</a>
+
+  <header class="nav" id="nav">
+    <a href="index.html" class="nav__logo" aria-label="Home"><span data-bind="nameShort"></span><sup>©</sup></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html#about"><span class="num">01</span><span data-i18n="navAbout"></span></a>
+      <a href="index.html#work"><span class="num">02</span><span data-i18n="navWork"></span></a>
+      <a href="index.html#capabilities"><span class="num">03</span><span data-i18n="navCaps"></span></a>
+      <a href="index.html#contact"><span class="num">04</span><span data-i18n="navContact"></span></a>
+    </nav>
+    <div class="nav__right">
+      <button class="theme-toggle" type="button" data-theme-toggle data-i18n-aria="themeToggle"><span class="theme-toggle__icon" aria-hidden="true"></span></button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="vi">VI</button><span>/</span><button type="button" data-lang="en">EN</button>
+      </div>
+      <a href="index.html#contact" class="btn btn--small btn--accent nav__cta" data-i18n="letsTalk"></a>
+      <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="index.html#about"><em>01</em><span data-i18n="navAbout"></span></a>
+    <a href="index.html#work"><em>02</em><span data-i18n="navWork"></span></a>
+    <a href="index.html#capabilities"><em>03</em><span data-i18n="navCaps"></span></a>
+    <a href="index.html#contact"><em>04</em><span data-i18n="navContact"></span></a>
+  </div>
+
+  <main>
+    <section class="phead glow wrap" id="pageHead"></section>
+
+    <div class="tabs-bar" id="tabsBar">
+      <div class="wrap"><div class="tabs" id="tabs" role="tablist"></div></div>
+    </div>
+
+    <section class="panel wrap" id="panel" role="tabpanel" tabindex="-1"></section>
+
+    <nav class="pager wrap" id="pager" aria-label="Workplaces"></nav>
+  </main>
+
+  <footer class="footer wrap mono">
+    <span>© <span data-bind="year"></span> <span data-bind="name"></span></span>
+    <span data-i18n="footerNote"></span>
+    <a href="index.html" data-i18n="allWork"></a>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="lightbox__stage">
+      <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="Close">✕</button>
+      <figure class="lightbox__figure"><img id="lbImg" alt=""></figure>
+      <div class="lightbox__nav">
+        <button class="lb-btn" type="button" data-lb="prev" aria-label="Previous">←</button>
+        <span class="mono" id="lbCount"></span>
+        <button class="lb-btn" type="button" data-lb="next" aria-label="Next">→</button>
+      </div>
+      <div class="lightbox__thumbs" id="lbThumbs"></div>
+    </div>
+    <aside class="lightbox__info" id="lbInfo"></aside>
+  </div>
+
+  <div class="cursor" aria-hidden="true"></div>
+
+  <script src="assets/js/articles.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/work.js"></script>
+</body>
+</html>
