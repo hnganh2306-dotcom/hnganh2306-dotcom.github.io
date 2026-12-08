@@ -29,7 +29,6 @@
       <a href="#about"><span class="num">01</span><span data-i18n="navAbout"></span></a>
       <a href="#experience"><span class="num">02</span><span data-i18n="navExperience"></span></a>
       <a href="#work"><span class="num">03</span><span data-i18n="navWork"></span></a>
-      <a href="#writing"><span class="num">04</span><span data-i18n="navWriting"></span></a>
       <a href="#contact"><span class="num">05</span><span data-i18n="navContact"></span></a>
     </nav>
     <div class="nav__right">
@@ -45,7 +44,6 @@
     <a href="#about"><em>01</em><span data-i18n="navAbout"></span></a>
     <a href="#experience"><em>02</em><span data-i18n="navExperience"></span></a>
     <a href="#work"><em>03</em><span data-i18n="navWork"></span></a>
-    <a href="#writing"><em>04</em><span data-i18n="navWriting"></span></a>
     <a href="#contact"><em>05</em><span data-i18n="navContact"></span></a>
   </div>
 
@@ -118,23 +116,18 @@
 
     <!-- WORK -->
     <section class="section wrap" id="work">
-      <header class="section__head section__head--row">
-        <div>
-          <p class="mono label">(<span class="sec-num"></span>) — <span data-i18n="workLabel"></span></p>
-          <h2 class="section__title" data-i18n-html="workTitle"></h2>
-        </div>
-        <div class="filters" role="tablist" id="filters"></div>
-      </header>
-      <div class="work-grid" id="workGrid"></div>
-    </section>
-
-    <!-- WRITING -->
-    <section class="section wrap" id="writing">
       <header class="section__head">
-        <p class="mono label">(<span class="sec-num"></span>) — <span data-i18n="writingLabel"></span></p>
-        <h2 class="section__title" data-i18n-html="writingTitle"></h2>
+        <p class="mono label">(<span class="sec-num"></span>) — <span data-i18n="workLabel"></span></p>
+        <h2 class="section__title" data-i18n-html="workTitle"></h2>
       </header>
-      <ul class="articles" id="articles"></ul>
+      <p class="mono work-kicker" data-i18n="workIndex"></p>
+      <ol class="work-index" id="workIndex"></ol>
+      <div class="work-bar" id="workBar">
+        <span class="mono work-bar__label" data-i18n="filterLabel"></span>
+        <div class="filters" role="toolbar" id="filters"></div>
+        <span class="mono work-bar__summary" id="filterSummary" aria-live="polite"></span>
+      </div>
+      <div class="works" id="works"></div>
     </section>
 
     <!-- CAPABILITIES -->
@@ -186,6 +179,7 @@
 
   <div class="cursor" aria-hidden="true"></div>
 
+  <script src="assets/js/articles.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
 </body>

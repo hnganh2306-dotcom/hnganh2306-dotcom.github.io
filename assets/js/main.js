@@ -59,29 +59,169 @@
       </div>`).join("");
   }
 
-  function renderFilters() {
-    const count = (id) => id === "all" ? SITE.projects.length : SITE.projects.filter((p) => p.category === id).length;
-    $("#filters").innerHTML = SITE.categories
-      .filter((c) => count(c.id) > 0)
-      .map((c) => `<button class="chip" type="button" role="tab" data-filter="${c.id}" aria-selected="${c.id === filter}">${esc(t(c.label))}<sup>${count(c.id)}</sup></button>`)
-      .join("");
+  /* ---------- work: workplaces → content groups → items ---------- */
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const fmt = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+  const typeLabel = (id) => t((SITE.contentTypes.find((c) => c.id === id) || {}).label);
+  const fmtDate = (d) => (d ? d.split("-").reverse().join(".") : "");
+  const LIST_PREVIEW = 5;
+  const expanded = new Set();
+
+  const groupItems = (g) =>
+    g.kind === "articles" ? (ARTICLES[g.source] || []).filter((a) => a.g === g.id)
+    : g.kind === "posts" ? g.images
+    : g.channels;
+  // social groups stay visible (they hold the growth placeholder); other groups hide when empty
+  const groupVisible = (g) => (g.kind === "social" || groupItems(g).length > 0) && (filter === "all" || g.type === filter);
+  const visibleGroups = (w) => w.groups.filter(groupVisible);
+  const countOf = (gs) => gs.reduce((n, g) => n + (g.kind === "social" ? 0 : groupItems(g).length), 0);
+
+  // visual: an image path, or "mosaic" = the lead featured thumbnail of each article group
+  function visualHTML(w) {
+    if (!w.visual) return "";
+    if (w.visual !== "mosaic") return `<figure class="co__visual"><img src="${esc(w.visual)}" alt="${esc(w.name)}" loading="lazy"></figure>`;
+    const thumbs = w.groups.filter((g) => g.kind === "articles")
+      .map((g) => groupItems(g).find((a) => a.f === 1 && a.i)).filter(Boolean).slice(0, 4);
+    return `<figure class="co__visual co__visual--mosaic">${thumbs.map((a) => `<img src="${esc(a.i)}" alt="" loading="lazy">`).join("")}</figure>`;
   }
 
-  const catLabel = (id) => t((SITE.categories.find((c) => c.id === id) || {}).label);
+  const metricsHTML = (ms, cls) => ms?.length
+    ? `<div class="${cls}">${ms.map((m) => `<div class="metric"><b>${esc(m.value)}</b><span>${esc(t(m.label))}</span></div>`).join("")}</div>` : "";
+  const extLink = (url, label, cls = "pill") =>
+    `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} <span aria-hidden="true">↗</span></a>`;
+
+  function renderFilters() {
+    const all = SITE.works.flatMap((w) => w.groups.filter((g) => g.kind === "social" || groupItems(g).length));
+    const n = (id) => countOf(id === "all" ? all : all.filter((g) => g.type === id));
+    const chips = [{ id: "all", label: SITE.ui.allTypes }, ...SITE.contentTypes].filter((c) => n(c.id) > 0);
+    $("#filters").innerHTML = chips.map((c) =>
+      `<button class="chip" type="button" data-filter="${c.id}" aria-pressed="${c.id === filter}">${esc(t(c.label))}<sup>${n(c.id)}</sup></button>`).join("");
+  }
+
+  function renderWorkIndex() {
+    $("#workIndex").innerHTML = SITE.works.map((w, i) => {
+      const gs = visibleGroups(w);
+      return `
+      <li class="wi${gs.length ? "" : " is-dim"}">
+        <a href="#co-${w.id}">
+          <span class="wi__num mono">(${pad2(i + 1)})</span>
+          <span class="wi__name">${esc(w.name)}</span>
+          <span class="wi__role">${esc(w.roles[0])}</span>
+          <span class="wi__period mono">${esc(t(w.period))}</span>
+          <span class="wi__count mono">${esc(fmt(ui("indexCount"), { g: gs.length, n: countOf(gs) }))}</span>
+          <span class="wi__arrow" aria-hidden="true">↘</span>
+        </a>
+      </li>`;
+    }).join("");
+  }
+
+  function renderArticlesGroup(g, items) {
+    const feat = items.filter((a) => a.f).sort((a, b) => a.f - b.f);
+    const rest = items.filter((a) => !a.f);
+    const open = expanded.has(g.id);
+    const shown = open ? rest : rest.slice(0, LIST_PREVIEW);
+    const featHTML = feat.length ? `
+      <ul class="feat">${feat.map((a) => `
+        <li class="feat__item">
+          <a href="${esc(a.u)}" target="_blank" rel="noopener">
+            <span class="feat__media">${a.i ? `<img src="${esc(a.i)}" alt="" loading="lazy">` : ""}</span>
+            <span class="feat__meta mono"><span>${esc(a.s)}</span><span>${fmtDate(a.d)}</span></span>
+            <span class="feat__title">${esc(a.t)}</span>
+            <span class="feat__cta mono">${esc(ui("readArticle"))} <span class="feat__arrow" aria-hidden="true">↗</span></span>
+          </a>
+        </li>`).join("")}
+      </ul>` : "";
+    const listHTML = rest.length ? `
+      <ol class="rows">${shown.map((a) => `
+        <li><a href="${esc(a.u)}" target="_blank" rel="noopener">
+          <span class="rows__date mono">${fmtDate(a.d)}</span>
+          <span class="rows__sec mono">${esc(a.s)}</span>
+          <span class="rows__title">${esc(a.t)}</span>
+          <span class="rows__go mono">${esc(ui("readArticle"))} ↗</span>
+        </a></li>`).join("")}
+      </ol>
+      ${rest.length > LIST_PREVIEW ? `<button class="rows__more mono" type="button" data-expand="${g.id}" aria-expanded="${open}">${esc(open ? ui("collapse") : fmt(ui("seeAll"), { n: items.length }))} <span aria-hidden="true">${open ? "↑" : "↓"}</span></button>` : ""}` : "";
+    return featHTML + listHTML;
+  }
+
+  function renderPostsGroup(w, g) {
+    return `
+      <ul class="posts">${g.images.map((im, k) => `
+        <li><button type="button" class="posts__item" data-posts="${w.id}:${g.id}:${k}" aria-label="${esc(im.caption)}">
+          <img src="${esc(im.src)}" alt="${esc(im.caption)}" loading="lazy">
+          <span class="posts__cap mono">${esc(im.caption)}</span>
+        </button></li>`).join("")}
+      </ul>
+      ${g.link ? `<div class="grp__links">${extLink(g.link, ui("visitLink"))}</div>` : ""}`;
+  }
+
+  function renderSocialGroup(g) {
+    const growth = g.growth?.length
+      ? `<div class="growth__items">${g.growth.map((x) => `<div class="metric"><b>${esc(x.value)}</b><span>${esc(t(x.label))}</span>${x.note ? `<small>${esc(t(x.note))}</small>` : ""}</div>`).join("")}</div>`
+      : `<p class="growth__pending">${esc(ui("growthPending"))}</p>`;
+    return `
+      <div class="channels">${g.channels.map((c) => `
+        <div class="channel">
+          <p class="channel__brand">${esc(c.brand)}</p>
+          <p class="channel__note mono">${esc(t(c.note))}</p>
+          ${metricsHTML(c.metrics, "channel__metrics")}
+          <div class="grp__links">${c.links.map((l) => extLink(l.url, l.label)).join("")}</div>
+        </div>`).join("")}
+      </div>
+      <div class="growth${g.growth?.length ? "" : " is-empty"}">
+        <p class="mono growth__title">${esc(ui("growthTitle"))}</p>
+        ${growth}
+      </div>`;
+  }
+
+  function renderGroup(w, g) {
+    const items = groupItems(g);
+    const unit = g.kind === "articles" ? ui("articles") : g.kind === "posts" ? ui("images") : "";
+    const body = g.kind === "articles" ? renderArticlesGroup(g, items)
+      : g.kind === "posts" ? renderPostsGroup(w, g)
+      : renderSocialGroup(g);
+    return `
+      <section class="grp" id="grp-${g.id}" data-type="${g.type}">
+        <header class="grp__head">
+          <div>
+            <span class="grp__type mono">${esc(typeLabel(g.type))}</span>
+            <h4 class="grp__title">${esc(t(g.title))}</h4>
+            ${g.desc ? `<p class="grp__desc">${esc(t(g.desc))}</p>` : ""}
+          </div>
+          ${unit ? `<span class="grp__count mono">${items.length} ${esc(unit)}</span>` : ""}
+        </header>
+        ${body}
+      </section>`;
+  }
 
   function renderWork() {
-    $("#workGrid").innerHTML = SITE.projects.map((p, i) => `
-      <article class="card reveal${filter !== "all" && p.category !== filter ? " is-hidden" : ""}" tabindex="0" role="button" data-index="${i}" aria-label="${esc(ui("viewCase"))}: ${esc(t(p.title))}">
-        <div class="card__media">
-          <img src="${esc(p.cover)}" alt="${esc(t(p.title))} — ${esc(p.brand)}" loading="lazy">
-          <span class="card__tag mono">${esc(catLabel(p.category))}</span>
-          <span class="card__open" aria-hidden="true">↗</span>
-        </div>
-        <div class="card__meta mono"><span>${esc(p.brand)}</span><span>${esc(p.year)}</span></div>
-        <h3 class="card__title">${esc(t(p.title))}</h3>
-        <p class="card__role">${esc(t(p.role))}</p>
-        ${p.metrics?.length ? `<div class="card__metrics">${p.metrics.map((m) => `<div class="metric"><b>${esc(m.value)}</b><span>${esc(t(m.label))}</span></div>`).join("")}</div>` : ""}
-      </article>`).join("");
+    renderFilters();
+    renderWorkIndex();
+    let shownItems = 0, shownWorks = 0;
+    $("#works").innerHTML = SITE.works.map((w, i) => {
+      const gs = visibleGroups(w);
+      if (!gs.length) return "";
+      shownWorks++; shownItems += countOf(gs);
+      return `
+      <article class="co" id="co-${w.id}">
+        <header class="co__head">
+          <div class="co__intro">
+            <p class="mono co__kicker">(${pad2(i + 1)}) · ${esc(t(w.period))}</p>
+            <h3 class="co__name">${esc(w.name)}</h3>
+            <p class="mono co__org">${esc(w.org)}</p>
+            <ul class="co__roles">${w.roles.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+            <p class="co__summary">${esc(t(w.summary))}</p>
+            ${metricsHTML(w.metrics, "co__metrics")}
+            ${w.link ? `<div class="grp__links">${extLink(w.link, ui("visitSite"))}</div>` : ""}
+          </div>
+          ${visualHTML(w)}
+        </header>
+        ${gs.length > 1 ? `<nav class="co__nav" aria-label="${esc(w.name)}">${gs.map((g) =>
+          `<a href="#grp-${g.id}"><span class="mono">${esc(typeLabel(g.type))}</span>${esc(t(g.title).split(" — ")[0])}</a>`).join("")}</nav>` : ""}
+        <div class="co__groups">${gs.map((g) => renderGroup(w, g)).join("")}</div>
+      </article>`;
+    }).join("");
+    $("#filterSummary").textContent = filter === "all" ? "" : fmt(ui("filterSummary"), { n: shownItems, c: shownWorks });
   }
 
   function renderDetails() {
@@ -95,22 +235,6 @@
         <div class="detail__head"><span class="detail__num">${i + 1}</span><h4>${esc(t(c.title))}</h4></div>
         ${body(c)}
       </div>`).join("");
-  }
-
-  function renderArticles() {
-    // hide the section (and its nav links) until articles are added
-    const empty = !SITE.articles.length;
-    $("#writing").hidden = empty;
-    $$('a[href="#writing"]').forEach((a) => { a.hidden = empty; });
-    $("#articles").innerHTML = SITE.articles.map((a) => `
-      <li class="article reveal">
-        <a href="${esc(a.url)}" target="_blank" rel="noopener">
-          <span class="article__media">${a.thumb ? `<img src="${esc(a.thumb)}" alt="" loading="lazy">` : ""}</span>
-          <span class="article__meta mono"><span>${esc(a.outlet)}</span><span>${esc(a.year)}</span></span>
-          <span class="article__title">${esc(t(a.title))}</span>
-          <span class="article__cta mono">${esc(ui("readArticle"))} <span class="article__arrow" aria-hidden="true">↗</span></span>
-        </a>
-      </li>`).join("");
   }
 
   function renderTimeline() {
@@ -159,15 +283,13 @@
     $("#clientsMarquee").innerHTML = marqueeHTML(SITE.clients);
     renderStats();
     renderDetails();
-    renderFilters();
     renderWork();
-    renderArticles();
     renderTimeline();
     renderCaps();
     renderSocials();
     renumber();
     observeReveal();
-    if (lb.project != null) renderLightboxInfo();
+    if (lb.open) renderLightboxInfo();
   }
 
   /* ---------- reveal on scroll ---------- */
@@ -186,47 +308,54 @@
   }
 
   /* ---------- lightbox ---------- */
-  const lb = { project: null, index: 0, lastFocus: null };
+  // lightbox shows one image group (lb.work / lb.group = ids)
+  const lb = { open: false, work: null, group: null, index: 0, lastFocus: null };
   const lbEl = $("#lightbox");
+  const lbData = () => {
+    const w = SITE.works.find((x) => x.id === lb.work);
+    return { w, g: w.groups.find((x) => x.id === lb.group) };
+  };
 
-  function openLightbox(pi) {
-    lb.project = pi; lb.index = 0; lb.lastFocus = document.activeElement;
+  function openLightbox(workId, groupId, index = 0) {
+    Object.assign(lb, { open: true, work: workId, group: groupId, index, lastFocus: document.activeElement });
     lbEl.hidden = false;
     document.body.style.overflow = "hidden";
     renderLightboxInfo();
-    showImage(0);
+    showImage(index);
     $(".lb-close", lbEl).focus();
   }
   function closeLightbox() {
-    lbEl.hidden = true; lb.project = null;
+    lbEl.hidden = true; lb.open = false;
     document.body.style.overflow = "";
     lb.lastFocus?.focus();
   }
   function showImage(i) {
-    const p = SITE.projects[lb.project];
-    const n = p.images.length;
+    const { g } = lbData();
+    const n = g.images.length;
     lb.index = (i + n) % n;
+    const im = g.images[lb.index];
     const img = $("#lbImg");
-    img.src = p.images[lb.index];
-    img.alt = `${t(p.title)} — ${lb.index + 1}/${n}`;
+    img.src = im.src;
+    img.alt = `${im.caption} — ${lb.index + 1}/${n}`;
     img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
-    $("#lbCount").textContent = `${String(lb.index + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+    $("#lbCount").textContent = `${pad2(lb.index + 1)} / ${pad2(n)}`;
+    $("#lbCaption") && ($("#lbCaption").textContent = im.caption);
     $$("#lbThumbs button").forEach((b, k) => b.setAttribute("aria-current", String(k === lb.index)));
     $(".lightbox__nav", lbEl).style.visibility = n > 1 ? "" : "hidden";
   }
   function renderLightboxInfo() {
-    const p = SITE.projects[lb.project];
-    $("#lbThumbs").innerHTML = p.images.length > 1
-      ? p.images.map((src, k) => `<button type="button" data-thumb="${k}" aria-label="${k + 1}"><img src="${esc(src)}" alt=""></button>`).join("")
+    const { w, g } = lbData();
+    $("#lbThumbs").innerHTML = g.images.length > 1
+      ? g.images.map((im, k) => `<button type="button" data-thumb="${k}" aria-label="${k + 1}"><img src="${esc(im.src)}" alt=""></button>`).join("")
       : "";
-    const block = (k) => p[k] ? `<div class="lb-block"><h3>${esc(ui(k))}</h3><p>${esc(t(p[k]))}</p></div>` : "";
     $("#lbInfo").innerHTML = `
-      <p class="mono lb-brand">${esc(p.brand)} · ${esc(p.year)} · ${esc(catLabel(p.category))}</p>
-      <h2 class="lb-title" id="lbTitle">${esc(t(p.title))}</h2>
-      <p class="lb-role">${esc(t(p.role))}</p>
-      ${p.metrics?.length ? `<div class="lb-metrics">${p.metrics.map((m) => `<div class="metric"><b>${esc(m.value)}</b><span>${esc(t(m.label))}</span></div>`).join("")}</div>` : ""}
-      ${block("challenge")}${block("approach")}${block("result")}
-      ${p.link ? `<a class="btn btn--accent lb-link" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(ui("visitLink"))} <span aria-hidden="true">↗</span></a>` : ""}`;
+      <p class="mono lb-brand">${esc(w.name)} · ${esc(t(w.period))} · ${esc(typeLabel(g.type))}</p>
+      <h2 class="lb-title" id="lbTitle">${esc(t(g.title))}</h2>
+      <p class="lb-role">${esc(w.roles.join(" · "))}</p>
+      <p class="mono lb-caption" id="lbCaption"></p>
+      ${g.desc ? `<div class="lb-block"><p>${esc(t(g.desc))}</p></div>` : ""}
+      ${metricsHTML(w.metrics, "lb-metrics")}
+      ${g.link ? `<a class="btn btn--accent lb-link" href="${esc(g.link)}" target="_blank" rel="noopener">${esc(ui("visitLink"))} <span aria-hidden="true">↗</span></a>` : ""}`;
     $$("#lbThumbs button").forEach((b, k) => b.setAttribute("aria-current", String(k === lb.index)));
   }
 
@@ -250,11 +379,7 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (lbEl.hidden) {
-      const card = e.target.closest?.(".card");
-      if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLightbox(+card.dataset.index); }
-      return;
-    }
+    if (lbEl.hidden) return;
     if (e.key === "Escape") closeLightbox();
     else if (e.key === "ArrowLeft") showImage(lb.index - 1);
     else if (e.key === "ArrowRight") showImage(lb.index + 1);
@@ -268,21 +393,33 @@
   });
 
   /* ---------- interactions ---------- */
-  $("#workGrid").addEventListener("click", (e) => {
-    const card = e.target.closest(".card");
-    if (card) openLightbox(+card.dataset.index);
+  $("#works").addEventListener("click", (e) => {
+    const post = e.target.closest("[data-posts]");
+    if (post) {
+      const [w, g, k] = post.dataset.posts.split(":");
+      openLightbox(w, g, +k);
+      return;
+    }
+    const more = e.target.closest("[data-expand]");
+    if (more) {
+      const id = more.dataset.expand;
+      if (expanded.has(id)) expanded.delete(id); else expanded.add(id);
+      renderWork();
+      const grp = document.getElementById(`grp-${id}`);
+      // when collapsing a long list, bring the group header back into view
+      if (!expanded.has(id) && grp.getBoundingClientRect().top < 0) grp.scrollIntoView({ block: "start" });
+      $(`[data-expand="${id}"]`)?.focus({ preventScroll: true });
+    }
   });
 
   $("#filters").addEventListener("click", (e) => {
     const b = e.target.closest("[data-filter]");
-    if (!b) return;
+    if (!b || b.dataset.filter === filter) return;
     filter = b.dataset.filter;
-    $$("#filters .chip").forEach((c) => c.setAttribute("aria-selected", String(c === b)));
-    $$("#workGrid .card").forEach((c) => {
-      const p = SITE.projects[+c.dataset.index];
-      c.classList.toggle("is-hidden", filter !== "all" && p.category !== filter);
-      c.classList.add("is-in");
-    });
+    renderWork();
+    // keep the filter bar in place: jump to the top of the results
+    const top = $("#workBar").getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight) $("#workIndex").scrollIntoView({ block: "start" });
   });
 
   $$(".lang button").forEach((b) => b.addEventListener("click", () => {

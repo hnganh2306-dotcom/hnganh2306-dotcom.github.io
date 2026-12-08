@@ -13,43 +13,30 @@ Toàn bộ nội dung nằm trong **`assets/js/data.js`**. Mỗi đoạn chữ c
 | Đoạn giới thiệu bản thân | `about` |
 | Các cột "More detail" (học vấn, kỹ năng, công cụ…) | `details` |
 | Số liệu nổi bật | `stats` |
-| Dự án (ảnh chụp màn hình) | `projects` |
-| Bài viết có link ngoài | `articles` |
+| Nơi làm việc → nhóm nội dung (mục Work) | `works`, `contentTypes` |
+| Danh sách bài viết (tạo từ Google Sheets) | `assets/js/articles.js` |
 | Kinh nghiệm | `experience` |
 | Năng lực | `capabilities` |
 | Thương hiệu | `clients` |
 
 Tên và title của trang cũng nằm trong `<head>` của `index.html` (dùng cho SEO/chia sẻ), nhớ sửa luôn.
 
-### Thêm một dự án
-1. Chép ảnh chụp màn hình vào `assets/img/work/` (khuyến nghị: `.jpg`/`.webp`, rộng ~1600px, dưới 400KB, tỉ lệ 4:3 cho ảnh cover).
-2. Thêm một object vào `projects`:
-```js
-{
-  id: "ten-du-an",
-  category: "social",            // campaign | social | video | editorial
-  brand: "Brand",
-  year: "2026",
-  title: { vi: "...", en: "..." },
-  role:  { vi: "...", en: "..." },
-  cover: "assets/img/work/ten-du-an-1.jpg",
-  images: ["assets/img/work/ten-du-an-1.jpg", "assets/img/work/ten-du-an-2.jpg"],
-  metrics: [{ value: "10M", label: { vi: "Reach", en: "Reach" } }],
-  challenge: { vi: "...", en: "..." },
-  approach:  { vi: "...", en: "..." },
-  result:    { vi: "...", en: "..." },
-  link: "https://..."            // không bắt buộc
-}
-```
+### Mục Work
+Phân tầng: **nơi làm việc** (`works`) → **nhóm nội dung** (`groups`) → bài viết / ảnh.
+Mỗi nhóm có `type` (editorial, pr, social, newsletter, event) để lọc chung trên đầu mục, và `kind`:
+- `"articles"`: bài lấy từ `articles.js`, theo `source` (`wje` / `sr`) và trường `g` trùng `id` nhóm.
+- `"posts"`: bộ ảnh trong `images` (bấm mở xem lớn), có thể thêm `link`.
+- `"social"`: số liệu và link kênh. **Số liệu tăng trưởng** điền vào `growth` của nhóm `wje-social`:
+  ```js
+  growth: [{ value: "+320%", label: { vi: "Lượt xem WJE · 10/2025 → 9/2026", en: "WJE views · Oct 2025 → Sep 2026" } }]
+  ```
 
-### Thêm bài viết
-Mục "Bài viết" tự ẩn khi danh sách `articles` trống, và tự hiện khi có ít nhất 1 bài.
-```js
-{ year: "2026", outlet: "Tên báo", title: { vi: "...", en: "..." }, url: "https://...", thumb: "assets/img/work/anh.jpg" }
-```
-
+### Thêm / chuyển nhóm bài viết
+Trong `articles.js`, mỗi bài là `{ d: ngày, s: chuyên mục, t: tiêu đề, u: link, g: nhóm }`.
+- Chuyển bài sang nhóm khác: đổi `g` (ví dụ bài PR trên WJE → `"wje-pr"`; nhóm trống tự ẩn).
+- Đưa lên mục nổi bật có ảnh: thêm `f: 1` (2, 3 = thứ tự) và `i: "assets/img/articles/ten-anh.jpg"`.
 ### CV
-Thay file `assets/cv.pdf` bằng CV thật (giữ nguyên tên file).
+Thay file `assets/cv.pdf` bằng CV mới (giữ nguyên tên file).
 
 ### Ảnh chân dung
 Đặt ảnh vào `assets/img/` (tỉ lệ 4:5, ví dụ `portrait.jpg`) rồi sửa `profile.photo`.
